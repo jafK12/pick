@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pick-green-50: #ecfdf5;
+  --color-pick-green-100: #d1fae5;
+  --color-pick-green-200: #a7f3d0;
+  --color-pick-green-300: #6ee7b7;
+  --color-pick-green-400: #34d399;
+  --color-pick-green-500: #10b981;
+  --color-pick-green-600: #059669;
+  --color-pick-green-700: #047857;
+  --color-pick-green-800: #065f46;
+  --color-pick-green-900: #064e3b;
+
+  --color-pick-blue-400: #60a5fa;
+  --color-pick-blue-500: #3b82f6;
+  --color-pick-blue-600: #2563eb;
+  --color-pick-blue-700: #1d4ed8;
+
+  --color-pick-gray-50: #f9fafb;
+  --color-pick-gray-100: #f3f4f6;
+  --color-pick-gray-200: #e5e7eb;
+  --color-pick-gray-300: #d1d5db;
+  --color-pick-gray-400: #9ca3af;
+  --color-pick-gray-500: #6b7280;
+  --color-pick-gray-600: #4b5563;
+  --color-pick-gray-700: #374151;
+  --color-pick-gray-800: #1f2937;
+  --color-pick-gray-900: #111827;
+  --color-pick-gray-950: #0a0f1a;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-pick-gray-950 text-pick-gray-100 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    @apply bg-pick-green-500/30 text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/15 bg-white/10 backdrop-blur-2xl;
+  }
+
+  .glass-green {
+    @apply border border-pick-green-500/20 bg-pick-green-500/10 backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-pick-green-400 via-pick-green-300 to-pick-blue-400 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pick-green-500 to-pick-green-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-pick-green-500/25 transition-all duration-300 hover:from-pick-green-400 hover:to-pick-green-500 hover:shadow-pick-green-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pick-green-400 focus-visible:ring-offset-2 focus-visible:ring-offset-pick-gray-950 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-2 focus-visible:ring-offset-pick-gray-950 active:scale-[0.98];
+  }
+
+  .section-padding {
+    @apply px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+  }
+
+  .container-custom {
+    @apply mx-auto max-w-7xl;
+  }
+}
