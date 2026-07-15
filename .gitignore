@@ -37,3 +37,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large binaries — host APKs via GitHub Releases or external storage
+*.apk
+/public/video/
+/src/apk/

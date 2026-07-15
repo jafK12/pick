@@ -14,25 +14,19 @@ export const appConfig = {
 
   /** Short description for SEO and hero section */
   description:
-    "Pick is your all-in-one multi-service marketplace. Find verified providers, book securely, pay safely, and rate your experience — all from one app.",
+    "Pick is a dual-app platform — Pick for customers and Pick'er for service providers. Find verified providers, book securely, pay safely, and manage services from one ecosystem.",
 
-  /** APK download path (relative to public folder) */
-  downloadPath: "/download/tera/Pick.apk",
+  /** Logo path (relative to public folder) */
+  logoPath: "/logo.png",
 
-  /** Current APK version — update manually on each release */
-  version: "1.0.0",
-
-  /** Human-readable file size — update manually on each release */
-  fileSize: "—",
-
-  /** Release date in ISO format (YYYY-MM-DD) — update manually on each release */
-  releaseDate: "2026-07-14",
+  /** Promo video path (relative to public folder) */
+  videoPath: "/video/ads.mov",
 
   /** Minimum Android version required */
   minAndroidVersion: "8.0",
 
   /** Website base URL — update for production deployment */
-  siteUrl: "https://pick.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://jafK12.github.io/pick",
 
   /** Contact information */
   contact: {
@@ -40,8 +34,38 @@ export const appConfig = {
     telegram: "https://t.me/pickapp",
     facebook: "https://facebook.com/pickapp",
     linkedin: "https://linkedin.com/company/pickapp",
-    github: "https://github.com/pickapp",
+    github: "https://github.com/jafK12/pick",
+  },
+
+  /** User app — for customers */
+  apps: {
+    user: {
+      id: "user" as const,
+      name: "Pick",
+      subtitle: "For customers",
+      description: "Browse services, book providers, pay securely, and rate your experience.",
+      downloadPath: "/download/user/pick.apk",
+      downloadFilename: "pick.apk",
+      version: "1.0.0",
+      fileSize: "—",
+      releaseDate: "2026-07-14",
+    },
+    agent: {
+      id: "agent" as const,
+      name: "Pick'er",
+      subtitle: "For service providers",
+      description: "Manage bookings, accept jobs, track earnings, and grow your service business.",
+      downloadPath: "/download/agent/picker.apk",
+      downloadFilename: "picker.apk",
+      version: "1.0.0",
+      fileSize: "—",
+      releaseDate: "2026-07-14",
+    },
   },
 } as const;
 
+/** @deprecated Use appConfig.apps.user.downloadPath */
+export const legacyDownloadPath = appConfig.apps.user.downloadPath;
+
 export type AppConfig = typeof appConfig;
+export type AppVariant = (typeof appConfig.apps)[keyof typeof appConfig.apps];

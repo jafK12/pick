@@ -62,28 +62,29 @@ export const features = [
 export const howItWorksSteps = [
   {
     step: 1,
-    title: "Download Pick",
-    description: "Get the latest APK directly from this website — no app store required.",
+    title: "Download the Apps",
+    description:
+      "Get Pick (for customers) and Pick'er (for providers) directly from this website — no app store required.",
   },
   {
     step: 2,
-    title: "Install the APK",
-    description: "Follow our simple installation guide to set up Pick on your Android device.",
+    title: "Install the APKs",
+    description: "Follow our simple installation guide to set up the app that matches your role on Android.",
   },
   {
     step: 3,
     title: "Create an Account",
-    description: "Sign up in seconds with your phone number or email address.",
+    description: "Sign up in seconds with your phone number or email address in the app you installed.",
   },
   {
     step: 4,
-    title: "Find Services",
-    description: "Browse categories or search for the exact service you need nearby.",
+    title: "Find or Offer Services",
+    description: "Customers browse and book services. Providers manage jobs, availability, and earnings.",
   },
   {
     step: 5,
     title: "Book & Pay Securely",
-    description: "Schedule your service and pay safely through the app.",
+    description: "Schedule services and pay safely through the Pick platform.",
   },
   {
     step: 6,
@@ -93,41 +94,47 @@ export const howItWorksSteps = [
 ] as const;
 
 export const installationSteps = [
+  "Choose the app for your role — Pick for customers or Pick'er for service providers.",
   "Download the APK using the button above.",
   "Open the downloaded file from your notification bar or Downloads folder.",
   'If prompted, allow installation from unknown sources (or "Install unknown apps" depending on your Android version).',
-  "Tap Install, then open Pick and sign in to get started.",
+  "Tap Install, then open the app and sign in to get started.",
 ] as const;
 
 export const faqItems = [
   {
     question: "What is Pick?",
     answer:
-      "Pick is a multi-service marketplace app that connects you with verified service providers in your area. From home services to personal care, everything you need is in one app.",
+      "Pick is a dual-app platform. Pick is for customers to find and book services. Pick'er is for service providers to manage jobs, bookings, and earnings. Together they power one multi-service marketplace.",
+  },
+  {
+    question: "Which app should I download?",
+    answer:
+      "Download Pick if you want to find and book services. Download Pick'er if you are a service provider who wants to receive and manage jobs on the platform.",
   },
   {
     question: "Is Pick free to download?",
     answer:
-      "Yes! Pick is completely free to download and install. You only pay for the services you book through the app.",
+      "Yes! Both Pick and Pick'er are completely free to download and install. Customers only pay for the services they book through the app.",
   },
   {
     question: "Why do I need to download an APK instead of using the Play Store?",
     answer:
-      "Pick is currently distributed as a direct APK download. This allows us to deliver updates faster and reach users in regions where the Play Store may not be available.",
+      "Pick is currently distributed as direct APK downloads. This allows us to deliver updates faster and reach users in regions where the Play Store may not be available.",
   },
   {
     question: "Is it safe to install an APK from this website?",
     answer:
-      "Absolutely. This is the official Pick website. The APK is signed and verified. Always download from this official site to ensure you get the authentic, untampered version.",
+      "Absolutely. This is the official Pick website. The APKs are signed and verified. Always download from this official site to ensure you get the authentic, untampered version.",
   },
   {
     question: "How do I update to a new version?",
     answer:
-      "Simply download the latest APK from this page and install it over your existing installation. Your account and data will be preserved.",
+      "Simply download the latest APK for your app from this page and install it over your existing installation. Your account and data will be preserved.",
   },
   {
     question: "What Android version do I need?",
-    answer: `Pick requires Android ${appConfig.minAndroidVersion} (Oreo) or later. Most devices from 2017 onwards are compatible.`,
+    answer: `Both Pick and Pick'er require Android ${appConfig.minAndroidVersion} (Oreo) or later. Most devices from 2017 onwards are compatible.`,
   },
   {
     question: "How are service providers verified?",

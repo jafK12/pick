@@ -8,7 +8,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { appConfig } from "@/lib/app-config";
 import { navLinks } from "@/lib/content";
 import { PickLogo } from "./PickLogo";
-import { DownloadButton } from "./DownloadButton";
 
 export function Header() {
   const pathname = usePathname();
@@ -38,7 +37,7 @@ export function Header() {
                   href={link.href}
                   className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? "bg-pick-green-500/15 text-pick-green-400"
+                      ? "bg-pick-green-600/15 text-pick-green-400"
                       : "text-pick-gray-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -49,7 +48,9 @@ export function Header() {
           </ul>
 
           <div className="hidden md:block">
-            <DownloadButton size="sm" />
+            <Link href="/download/" className="btn-primary px-4 py-2 text-xs rounded-xl">
+              Download Apps
+            </Link>
           </div>
 
           <button
@@ -80,7 +81,7 @@ export function Header() {
                       onClick={() => setMobileOpen(false)}
                       className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                         isActive(link.href)
-                          ? "bg-pick-green-500/15 text-pick-green-400"
+                          ? "bg-pick-green-600/15 text-pick-green-400"
                           : "text-pick-gray-300 hover:bg-white/5 hover:text-white"
                       }`}
                     >
@@ -90,7 +91,9 @@ export function Header() {
                 ))}
               </ul>
               <div className="mt-4 border-t border-white/10 pt-4">
-                <DownloadButton className="w-full" />
+                <Link href="/download/" className="btn-primary w-full" onClick={() => setMobileOpen(false)}>
+                  Download Apps
+                </Link>
               </div>
             </motion.div>
           )}

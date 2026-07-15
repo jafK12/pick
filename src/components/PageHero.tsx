@@ -8,7 +8,7 @@ export function PageHero({ title, description }: PageHeroProps) {
     <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-20">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -left-32 top-0 h-64 w-64 rounded-full bg-pick-green-500/15 blur-3xl" />
-        <div className="absolute -right-32 top-1/2 h-64 w-64 rounded-full bg-pick-blue-500/10 blur-3xl" />
+        <div className="absolute -right-32 top-1/2 h-64 w-64 rounded-full bg-pick-green-400/10 blur-3xl" />
       </div>
 
       <div className="container-custom relative z-10 px-4 text-center sm:px-6 lg:px-8">

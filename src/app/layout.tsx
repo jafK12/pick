@@ -19,7 +19,9 @@ export const metadata: Metadata = {
   ...getPageMetadata(),
   keywords: [
     "Pick app",
+    "Pick'er app",
     "Pick APK",
+    "Pick'er APK",
     "multi-service marketplace",
     "service booking app",
     "Android app download",
@@ -39,13 +41,13 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111827",
+  themeColor: "#042222",
   width: "device-width",
   initialScale: 1,
 };
@@ -62,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData.mobileApp) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData.mobileApps) }}
         />
         <script
           type="application/ld+json"

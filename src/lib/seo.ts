@@ -13,8 +13,27 @@ export function formatReleaseDate(isoDate: string): string {
   }
 }
 
+function buildMobileAppSchema(app: (typeof appConfig.apps)[keyof typeof appConfig.apps]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: app.name,
+    description: app.description,
+    operatingSystem: "Android",
+    applicationCategory: "BusinessApplication",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    softwareVersion: app.version,
+    downloadUrl: `${appConfig.siteUrl}${app.downloadPath}`,
+  };
+}
+
 export function getStructuredData() {
-  const { name, description, siteUrl, version, contact } = appConfig;
+  const { name, description, siteUrl, contact } = appConfig;
+  const { user, agent } = appConfig.apps;
 
   return {
     organization: {
@@ -22,7 +41,7 @@ export function getStructuredData() {
       "@type": "Organization",
       name,
       url: siteUrl,
-      logo: `${siteUrl}/logo.svg`,
+      logo: `${siteUrl}${appConfig.logoPath}`,
       description,
       contactPoint: {
         "@type": "ContactPoint",
@@ -36,21 +55,7 @@ export function getStructuredData() {
         contact.telegram,
       ],
     },
-    mobileApp: {
-      "@context": "https://schema.org",
-      "@type": "MobileApplication",
-      name,
-      description,
-      operatingSystem: "Android",
-      applicationCategory: "BusinessApplication",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      softwareVersion: version,
-      downloadUrl: `${siteUrl}${appConfig.downloadPath}`,
-    },
+    mobileApps: [buildMobileAppSchema(user), buildMobileAppSchema(agent)],
     website: {
       "@context": "https://schema.org",
       "@type": "WebSite",

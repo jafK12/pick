@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pick.app/sitemap.xml
+Sitemap: https://jafK12.github.io/pick/sitemap.xml

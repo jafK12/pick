@@ -11,11 +11,11 @@ export function HowItWorks() {
         <SectionHeading
           eyebrow="How It Works"
           title="Get Started in Minutes"
-          description="From download to your first booking — Pick makes it simple every step of the way."
+          description="From download to your first booking — Pick and Pick'er make it simple every step of the way."
         />
 
         <div className="relative mx-auto max-w-4xl">
-          <div className="absolute left-6 top-0 hidden h-full w-px bg-gradient-to-b from-pick-green-500/50 via-pick-blue-500/30 to-transparent md:left-1/2 md:block md:-translate-x-px" />
+          <div className="absolute left-6 top-0 hidden h-full w-px bg-gradient-to-b from-pick-green-500/50 via-pick-green-400/30 to-transparent md:left-1/2 md:block md:-translate-x-px" />
 
           <div className="space-y-8">
             {howItWorksSteps.map((item, index) => (
@@ -46,7 +46,7 @@ export function HowItWorks() {
                 </div>
 
                 <div className="relative z-10 flex shrink-0 items-center justify-center md:w-12">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pick-green-500 to-pick-green-600 text-lg font-bold text-white shadow-lg shadow-pick-green-500/30">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-pick-green-600 to-pick-green-400 text-lg font-bold text-white shadow-lg shadow-pick-green-600/30">
                     {item.step}
                   </div>
                 </div>
