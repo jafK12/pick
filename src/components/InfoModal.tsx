@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { Globe, ShieldCheck, Smartphone, X } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 
 interface InfoModalProps {
-  mode: "android" | "web" | "privacy" | null;
+  mode: "privacy" | null;
   onClose: () => void;
 }
 
@@ -46,11 +46,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <h2 id="info-modal-title" className="text-[15px] font-semibold">
-            {mode === "android"
-              ? "PICK for Android"
-              : mode === "web"
-                ? "PICK Web App"
-                : "Privacy & Data Boundary"}
+            Privacy &amp; Data Boundary
           </h2>
           <button
             type="button"
@@ -71,29 +67,15 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
               color: "var(--accent)",
             }}
           >
-            {mode === "android" ? (
-              <Smartphone className="h-5 w-5" />
-            ) : mode === "web" ? (
-              <Globe className="h-5 w-5" />
-            ) : (
-              <ShieldCheck className="h-5 w-5" />
-            )}
+            <ShieldCheck className="h-5 w-5" />
           </div>
 
-          {mode === "privacy" ? (
-            <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-              PICK collects only the damage photos, location, and documents you choose
-              to include in your report. PICK is a free reporting software tool (ETB 0),
-              not a licensed insurance company—your licensed insurer retains sole
-              authority to review and pay claims.
-            </p>
-          ) : (
-            <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-              {mode === "android"
-                ? "Connect your official Play Store or signed Android APK URL in src/lib/content.ts to enable direct downloads. Always free for policyholders (ETB 0)."
-                : "Connect your hosted web app URL in src/lib/content.ts so policyholders can report directly from any browser—offline-ready in Amharic and English."}
-            </p>
-          )}
+          <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+            PICK collects only the damage photos, location, and documents you choose
+            to include in your report. PICK is a free reporting software tool (ETB 0),
+            not a licensed insurance company—your licensed insurer retains sole
+            authority to review and pay claims.
+          </p>
 
           <button
             type="button"

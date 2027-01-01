@@ -3,7 +3,6 @@ export type Locale = "en" | "am";
 /** Live download URLs */
 export const DOWNLOAD_LINKS = {
   androidUrl: "https://github.com/jafK12/pick/releases/download/pick/base.apk",
-  webAppUrl: "",
 } as const;
 
 export const HERO_COPY: Record<
@@ -12,7 +11,6 @@ export const HERO_COPY: Record<
     headline: string;
     subtitle: string;
     primaryCta: string;
-    secondaryCta: string;
     caption: string;
     navCta: string;
   }
@@ -22,7 +20,6 @@ export const HERO_COPY: Record<
     subtitle:
       "Skip paper forms, branch queues, and endless follow-up calls. Capture verified photos, exact location, and documents in minutes—free for every policyholder in Ethiopia.",
     primaryCta: "Download for Android",
-    secondaryCta: "Open Web App",
     caption: "ETB 0 for policyholders · Works offline · Amharic & English",
     navCta: "Download App",
   },
@@ -31,7 +28,6 @@ export const HERO_COPY: Record<
     subtitle:
       "የወረቀት ቅጾችን፣ የቅርንጫፍ ወረፋዎችንና ተደጋጋሚ ስልኮችን ያስቀሩ። የተረጋገጡ ፎቶዎችን፣ ትክክለኛ ቦታንና ሰነዶችን በደቂቃዎች ያያይዙ—ለሁሉም የኢትዮጵያ መድን ገቢዎች ነፃ።",
     primaryCta: "ለአንድሮይድ ያውርዱ",
-    secondaryCta: "የድረ-ገጽ መተግበሪያ ክፈት",
     caption: "ለመድን ገቢዎች ETB 0 · ያለ ኢንተርኔት ይሰራል · አማርኛ እና እንግሊዝኛ",
     navCta: "መተግበሪያ ያውርዱ",
   },

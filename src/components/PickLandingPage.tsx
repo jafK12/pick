@@ -25,7 +25,7 @@ const FEATURE_ICONS = [CheckCircle2, Camera, Wifi];
 export function PickLandingPage() {
   const [locale, setLocale] = useState<Locale>("en");
   const [dark, setDark] = useState(false);
-  const [infoModal, setInfoModal] = useState<"android" | "web" | "privacy" | null>(null);
+  const [infoModal, setInfoModal] = useState<"privacy" | null>(null);
   const [insurerModal, setInsurerModal] = useState(false);
 
   const hero = HERO_COPY[locale];
@@ -68,15 +68,6 @@ export function PickLandingPage() {
     }
   };
 
-  const handleDownload = (channel: "android" | "web") => {
-    const url = channel === "android" ? DOWNLOAD_LINKS.androidUrl : DOWNLOAD_LINKS.webAppUrl;
-    if (url) {
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    setInfoModal(channel);
-  };
-
   return (
     <div id="top" className="min-h-screen flex flex-col">
       {/* 1. FROSTED-GLASS STICKY NAVBAR */}
@@ -109,7 +100,7 @@ export function PickLandingPage() {
               {hero.subtitle}
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="mt-10 flex items-center justify-center">
               <a
                 id="download-android"
                 href={DOWNLOAD_LINKS.androidUrl}
@@ -119,19 +110,6 @@ export function PickLandingPage() {
               >
                 <span>{hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                id="open-web"
-                href={DOWNLOAD_LINKS.webAppUrl || "#open-web"}
-                onClick={(e) => {
-                  if (!DOWNLOAD_LINKS.webAppUrl) {
-                    e.preventDefault();
-                    handleDownload("web");
-                  }
-                }}
-                className="btn-pill-outline w-full sm:w-auto"
-              >
-                {hero.secondaryCta}
               </a>
             </div>
 
@@ -434,7 +412,7 @@ export function PickLandingPage() {
               it.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="mt-10 flex items-center justify-center">
               <a
                 href={DOWNLOAD_LINKS.androidUrl}
                 download="PICK.apk"
@@ -444,17 +422,10 @@ export function PickLandingPage() {
                 <span>Download for Android</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={() => handleDownload("web")}
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/20 bg-transparent px-8 py-3.5 text-[15px] font-medium text-white transition-colors hover:border-white/50 cursor-pointer"
-              >
-                Open Web App
-              </button>
             </div>
 
             <p className="mt-6 text-[13px] text-[#9ca3af]">
-              ETB 0 forever for policyholders · Android &amp; Web
+              ETB 0 forever for policyholders · Android
             </p>
 
             <div className="mt-16 pt-10 border-t border-white/10">
