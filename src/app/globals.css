@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-primary: #0f4c5c;
+  --color-teal-secondary: #16657a;
+  --color-teal-soft: #eef5f7;
+  --color-teal-border: #c6dce2;
+
+  --color-amber-accent: #d97706;
+  --color-amber-soft: #fef6e7;
+  --color-amber-border: #f3d19a;
+
+  --color-success: #15803d;
+  --color-success-soft: #edf7f0;
+  --color-success-border: #b8dfc4;
+
+  --color-surface-white: #ffffff;
+  --color-surface-slate: #f8fafc;
+
+  --color-ink-heading: #0f172a;
+  --color-ink-body: #334155;
+  --color-ink-caption: #64748b;
+
+  --color-border-slate: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --font-sans: var(--font-inter), "Noto Sans Ethiopic", "Nyala", "Ebrima", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #334155;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #334155;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #0f172a;
+  }
+
+  ::selection {
+    background-color: #c6dce2;
+    color: #0f172a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f4c5c;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom range sliders for ROI Calculator */
+input[type="range"].pick-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].pick-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #0f4c5c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #0f4c5c, 0 1px 3px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].pick-slider::-webkit-slider-thumb:hover {
+  background: #16657a;
+  transform: scale(1.08);
+}
+
+input[type="range"].pick-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #0f4c5c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #0f4c5c, 0 1px 3px rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].pick-slider::-moz-range-thumb:hover {
+  background: #16657a;
+  transform: scale(1.08);
+}
