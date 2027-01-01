@@ -5,215 +5,180 @@ import {
   Camera,
   CheckCircle2,
   Clock,
-  FileCheck2,
   Fingerprint,
+  Lock,
   MapPin,
   ShieldCheck,
-  Smartphone,
 } from "lucide-react";
 
-type PreviewTab = "both" | "capture" | "readiness";
-
-const CHECKLIST_ITEMS = [
-  { label: "Policy # & coverage verified", detail: "MTR-2026-04182" },
-  { label: "City / Subcity / Woreda", detail: "Addis Ababa · Bole · W03" },
-  { label: "Live damage photos (4/4)", detail: "EXIF + WebP compressed" },
-  { label: "Police report attached", detail: "Conditional rule satisfied" },
+const READY_ITEMS = [
+  { label: "Policy #MTR-04182", ok: true },
+  { label: "Bole · Woreda 03", ok: true },
+  { label: "4 Live Photos (EXIF)", ok: true },
+  { label: "Police Report", ok: true },
 ] as const;
 
 export function HeroMockup() {
-  const [activeTab, setActiveTab] = useState<PreviewTab>("both");
+  const [view, setView] = useState<"capture" | "triage">("capture");
 
   return (
-    <div className="rounded-2xl border border-[#CBD5E1] bg-white shadow-sm overflow-hidden">
-      {/* Window chrome bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#334155]">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#15803D]" aria-hidden="true" />
-          <span className="font-semibold text-[#0F172A]">Interactive FNOL Preview</span>
-          <span className="hidden sm:inline text-[#64748B]">· Case #FNOL-8421</span>
-        </div>
+    <div className="relative mx-auto w-full max-w-[560px]">
+      {/* Main Triage Console Sheet */}
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-product overflow-hidden">
+        {/* Console Header */}
+        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
+            <span className="text-xs font-semibold text-slate-900">
+              FNOL-8421
+            </span>
+            <span className="text-[11px] text-slate-400">· Live MVP</span>
+          </div>
 
-        <div
-          role="tablist"
-          aria-label="Preview mode"
-          className="inline-flex rounded-md border border-[#E2E8F0] bg-white p-0.5 text-[11px] font-medium"
-        >
-          {(
-            [
-              { id: "both", label: "Split View" },
-              { id: "capture", label: "Step 4" },
-              { id: "readiness", label: "Step 5" },
-            ] as const
-          ).map((tab) => (
+          <div
+            role="tablist"
+            aria-label="Inspect stage"
+            className="inline-flex rounded-full bg-slate-200/70 p-0.5 text-[11px] font-semibold"
+          >
             <button
-              key={tab.id}
               type="button"
               role="tab"
-              aria-selected={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`rounded px-2 py-1 transition-colors cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-[#0F4C5C] text-white"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+              aria-selected={view === "capture"}
+              onClick={() => setView("capture")}
+              className={`rounded-full px-3 py-1 transition-all cursor-pointer ${
+                view === "capture"
+                  ? "bg-white text-[#0F4C5C] shadow-xs"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
             >
-              {tab.label}
+              Evidence
             </button>
-          ))}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "triage"}
+              onClick={() => setView("triage")}
+              className={`rounded-full px-3 py-1 transition-all cursor-pointer ${
+                view === "triage"
+                  ? "bg-white text-[#0F4C5C] shadow-xs"
+                  : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              Readiness
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Split UI Body */}
-      <div
-        className={`grid gap-4 p-4 sm:p-5 bg-[#F8FAFC]/60 ${
-          activeTab === "both" ? "md:grid-cols-2" : "grid-cols-1"
-        }`}
-      >
-        {/* Mobile: Step 4 Evidence Capture */}
-        {(activeTab === "both" || activeTab === "capture") && (
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C5C]">
-                  <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Step 4 · Mobile Intake</span>
+        {/* Dynamic Body */}
+        {view === "capture" ? (
+          <div className="p-5 sm:p-6">
+            {/* Dark viewfinder */}
+            <div className="relative rounded-xl bg-[#092C36] bg-arch-grid-dark p-6 text-white overflow-hidden">
+              {/* Viewfinder corner brackets */}
+              <span className="absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-[#D97706]" aria-hidden="true" />
+              <span className="absolute top-3 right-3 h-4 w-4 border-t-2 border-r-2 border-[#D97706]" aria-hidden="true" />
+              <span className="absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[#D97706]" aria-hidden="true" />
+              <span className="absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[#D97706]" aria-hidden="true" />
+
+              <div className="flex items-start justify-between gap-3">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-amber-300 border border-white/10">
+                  <Camera className="h-3 w-3" aria-hidden="true" />
+                  Live Shutter · Step 4
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#F3D19A] bg-[#FEF6E7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E]">
-                  <ShieldCheck className="h-3 w-3 text-[#D97706]" aria-hidden="true" />
-                  Tamper-Evident
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#15803D] px-2.5 py-1 text-[11px] font-semibold text-white">
+                  EXIF Verified
                 </span>
               </div>
 
-              <h3 className="mt-3 text-sm font-semibold text-[#0F172A]">
-                Live Camera Evidence Capture
-              </h3>
-
-              {/* Stylized viewfinder preview */}
-              <div className="mt-2.5 rounded-lg border border-dashed border-[#CBD5E1] bg-[#0F4C5C]/[0.03] p-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F4C5C] text-white">
-                      <Camera className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0F172A]">
-                        front_bumper_01.webp
-                      </p>
-                      <p className="text-[11px] text-[#64748B] tabular-nums">
-                        184 KB · Live shutter only
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center rounded bg-[#EDF7F0] border border-[#B8DFC4] px-1.5 py-0.5 text-[10px] font-semibold text-[#15803D]">
-                    EXIF Verified
-                  </span>
+              <div className="mt-10 flex items-end justify-between gap-4">
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-slate-300">
+                    front_bumper_01.webp
+                  </p>
+                  <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
+                    184 KB
+                  </p>
                 </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-                  <div className="flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2 py-1.5 text-[#334155]">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#0F4C5C]" aria-hidden="true" />
-                    <span className="truncate tabular-nums">8.9942° N, 38.7867° E</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2 py-1.5 text-[#334155]">
-                    <Clock className="h-3 w-3 shrink-0 text-[#0F4C5C]" aria-hidden="true" />
-                    <span className="truncate tabular-nums">UTC+3 Server Time</span>
-                  </div>
+                <div className="text-right space-y-1 text-[11px] text-slate-300 tabular-nums">
+                  <p className="flex items-center justify-end gap-1">
+                    <MapPin className="h-3 w-3 text-amber-400" aria-hidden="true" />
+                    8.9942° N, 38.7867° E
+                  </p>
+                  <p className="flex items-center justify-end gap-1">
+                    <Clock className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                    14:02:18 EAT
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* SHA-256 verification strip */}
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[#B8DFC4] bg-[#EDF7F0] px-3 py-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <Fingerprint className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+            {/* Hash verification row */}
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#B8DFC4] bg-[#EDF7F0] px-4 py-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Fingerprint className="h-5 w-5 shrink-0 text-[#15803D]" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#14532D] truncate">
+                  <p className="text-xs font-semibold text-[#14532D]">
                     SHA-256 Duplicate Check: Passed
                   </p>
-                  <p className="text-[10px] text-[#15803D] truncate tabular-nums">
-                    hash: 9f86d081…7a04 (no prior match)
+                  <p className="text-[11px] text-[#15803D] truncate tabular-nums">
+                    9f86d081884c…7a04 · Unique frame
                   </p>
                 </div>
               </div>
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true" />
+              <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-[#15803D]" aria-hidden="true" />
             </div>
           </div>
-        )}
-
-        {/* Insurer Triage: Step 5 Claim Readiness */}
-        {(activeTab === "both" || activeTab === "readiness") && (
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0F4C5C]">
-                  <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Step 5 · Readiness Gate</span>
-                </div>
-                <span className="inline-flex items-center rounded-full border border-[#F3D19A] bg-[#FEF6E7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E]">
-                  Claim Readiness
-                </span>
+        ) : (
+          <div className="p-5 sm:p-6">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D97706]">
+                  Step 5 · Readiness Gate
+                </p>
+                <p className="mt-1 text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                  100%
+                </p>
               </div>
-
-              <div className="mt-3 flex items-baseline justify-between gap-2">
-                <h3 className="text-sm font-semibold text-[#0F172A]">
-                  Claim Readiness Score
-                </h3>
-                <span className="text-xl font-bold text-[#15803D] tabular-nums">
-                  100% Complete
-                </span>
-              </div>
-
-              <div
-                className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
-                role="progressbar"
-                aria-valuenow={100}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Claim readiness completeness"
-              >
-                <div className="h-full w-full rounded-full bg-[#15803D]" />
-              </div>
-
-              <ul className="mt-3.5 space-y-2">
-                {CHECKLIST_ITEMS.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex items-start justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2"
-                  >
-                    <span className="flex items-start gap-2 text-xs text-[#0F172A] font-medium leading-tight">
-                      <CheckCircle2
-                        className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[#15803D]"
-                        aria-hidden="true"
-                      />
-                      {item.label}
-                    </span>
-                    <span className="text-[10px] text-[#64748B] shrink-0 text-right tabular-nums">
-                      {item.detail}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7F0] border border-[#B8DFC4] px-3 py-1 text-xs font-semibold text-[#15803D]">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Complete File
+              </span>
             </div>
 
-            {/* Bottom status pill */}
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-[#C6DCE2] bg-[#EEF5F7] px-3 py-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F4C5C]">
-                <span className="h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
+            <div className="mt-3 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-full w-full rounded-full bg-[#15803D]" />
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              {READY_ITEMS.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-900"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
+                  <span className="truncate">{item.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 flex items-center justify-between rounded-xl bg-[#0F4C5C] px-4 py-3 text-white">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold">
+                <Lock className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                 Ready for Insurer Triage
               </span>
-              <span className="text-[10px] font-medium text-[#64748B]">
-                PDF + JSON packet
-              </span>
+              <span className="text-[11px] text-slate-200">PDF + JSON</span>
             </div>
           </div>
         )}
-      </div>
 
-      {/* Subtle footer note */}
-      <div className="border-t border-[#E2E8F0] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B]">
-        <span>Simulated MVP workflow record — illustrative sample data only</span>
-        <span className="font-medium text-[#0F4C5C]">Human-in-the-loop review</span>
+        {/* Always-visible readiness summary bar */}
+        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-5 py-3 text-[11px]">
+          <span className="font-semibold text-[#0F4C5C] inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
+            Claim Readiness: 100%
+          </span>
+          <span className="text-slate-500">Illustrative MVP preview</span>
+        </div>
       </div>
     </div>
   );

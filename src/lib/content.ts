@@ -1,200 +1,132 @@
 export type Locale = "en" | "am";
-
 export type InquiryType = "demo" | "mou";
 
 export const NAV_LINKS = [
   { href: "#problem", label: "Problem" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#anti-fraud", label: "Anti-Fraud Moat" },
-  { href: "#roi-pricing", label: "ROI & Pricing" },
+  { href: "#workflow", label: "Workflow" },
+  { href: "#compare", label: "Compare" },
+  { href: "#roi", label: "ROI" },
   { href: "#compliance", label: "Compliance" },
-  { href: "#pilot", label: "Pilot" },
 ] as const;
 
 export const HERO_COPY: Record<
   Locale,
   {
-    eyebrow: string;
+    badge: string;
     headline: string;
+    accentLine: string;
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
-    microTrust: string;
+    trust: string;
   }
 > = {
   en: {
-    eyebrow: "Working Mobile & Web MVP · Built for Ethiopian Insurers",
-    headline:
-      "Turn the first moments after an insured loss into a tamper-evident, complete claim file.",
+    badge: "Working MVP · Built for Ethiopian Insurers",
+    headline: "Tamper-evident claims,",
+    accentLine: "from the first photo.",
     subheadline:
-      "PICK replaces walk-in paper forms, phone calls, and unstructured WhatsApp photos with an 8-stage guided digital FNOL workflow—cutting settlement delays and claims leakage without replacing your core insurance system.",
-    primaryCta: "Request Live MVP Demo",
-    secondaryCta: "View 12-Week Zero-Cash Pilot",
-    microTrust:
-      "ETB 0 for policyholders · Local Ethiopian hosting ready · Strict non-underwriting boundary",
+      "8-stage digital FNOL that replaces paper forms and WhatsApp chaos—without touching your core system.",
+    primaryCta: "Request MVP Demo",
+    secondaryCta: "12-Week Zero-Cash Pilot",
+    trust: "ETB 0 for policyholders · Local hosting ready · Non-underwriting IT layer",
   },
   am: {
-    eyebrow: "ዝግጁ የሞባይልና ድረ-ገጽ MVP · ለኢትዮጵያ የመድን ድርጅቶች የተገነባ",
-    headline:
-      "ከመድን አደጋ በኋላ ያሉትን የመጀመሪያ ጊዜያት ወደ ማስረጃዊነቱ የተረጋገጠና ሙሉ የይገባኛል ጥያቄ ፋይል ይቀይሩ።",
+    badge: "ዝግጁ MVP · ለኢትዮጵያ መድን ድርጅቶች",
+    headline: "ማስረጃዊነቱ የተረጋገጠ",
+    accentLine: "የይገባኛል ጥያቄ።",
     subheadline:
-      "PICK በአካል የሚሞሉ የወረቀት ቅጾችን፣ የስልክ ጥሪዎችንና ያልተደራጁ የዋትስአፕ ፎቶዎችን በ8-ደረጃ የሚመራ ዲጂታል FNOL አሰራር ይተካል—ዋና የመድን ስርዓትዎን ሳይቀይሩ የክፍያ መዘግየቶችንና የይገባኛል ጥያቄ ብክነትን ይቀንሳል።",
-    primaryCta: "የቀጥታ MVP ማሳያ ይጠይቁ",
-    secondaryCta: "የ12-ሳምንት ነፃ የሙከራ ፕሮግራም ይመልከቱ",
-    microTrust:
-      "ለመድን ገቢዎች ETB 0 · የኢትዮጵያ ውስጥ ማስተናገጃ ዝግጁ · ጥብቅ የአደጋ ስሌት ያልሆነ ሶፍትዌር",
+      "ዋና ስርዓትዎን ሳይቀይሩ ወረቀትና የዋትስአፕ ፎቶዎችን የሚተካ 8-ደረጃ ዲጂታል FNOL መድረክ።",
+    primaryCta: "MVP ማሳያ ይጠይቁ",
+    secondaryCta: "የ12-ሳምንት ነፃ ሙከራ",
+    trust: "ለመድን ገቢዎች ETB 0 · ሀገር ውስጥ ማስተናገጃ ዝግጁ · የአደጋ ስሌት ያልሆነ",
   },
 };
 
-export interface MarketMetric {
-  value: string;
-  label: string;
-  detail: string;
-  tone: "teal" | "amber" | "slate" | "green";
-}
-
-export const MARKET_METRICS: MarketMetric[] = [
-  {
-    value: "ETB 14.4B",
-    label: "Net incurred claims (FY2025/26)",
-    detail: "+43% YoY across 18–19 insurers; ETB 50–54.8B GWP",
-    tone: "teal",
-  },
-  {
-    value: ">50% Motor",
-    label: "Portfolio concentration",
-    detail: "Motor loss ratios approaching 90% amid repair & parts inflation",
-    tone: "amber",
-  },
-  {
-    value: "ETB 0",
-    label: "Cost to policyholders",
-    detail: "Free reporting for MSMEs and motorists (insurer-funded B2B2C SaaS)",
-    tone: "slate",
-  },
-  {
-    value: "2.42× ROI",
-    label: "Modeled 5-month payback",
-    detail: "Just 0.373% leakage reduction breaks even on Standard tier",
-    tone: "green",
-  },
-];
+export const MARKET_METRICS = [
+  { value: "ETB 14.4B", label: "Net incurred claims", sub: "+43% YoY · FY2025/26", tone: "teal" },
+  { value: ">50%", label: "Motor share", sub: "~90% loss ratios", tone: "amber" },
+  { value: "ETB 0", label: "Policyholder fee", sub: "Insurer-funded SaaS", tone: "slate" },
+  { value: "2.42×", label: "Modeled ROI", sub: "~5-mo payback · 0.373% BE", tone: "green" },
+] as const;
 
 export interface PipelineStage {
   step: number;
   title: string;
-  summary: string;
-  detail: string;
-  isMoat?: boolean;
-  tag?: string;
+  short: string;
+  meta: string;
+  moat?: boolean;
+  checks: string[];
 }
 
 export const PIPELINE_STAGES: PipelineStage[] = [
   {
     step: 1,
-    title: "Incident Selection",
-    summary: "Amharic/English policy & loss type (motor, MSME commercial)",
-    detail:
-      "Guides policyholders or branch clerks to choose the right coverage class and accident category in plain Amharic or English—eliminating misrouted forms.",
+    title: "Select",
+    short: "Amharic/English policy & loss type",
+    meta: "Motor · MSME Commercial",
+    checks: ["Policy lookup", "Bilingual flow", "Zero misrouting"],
   },
   {
     step: 2,
-    title: "Where & When",
-    summary: "GPS, server timestamp, and Ethiopian city / subcity / woreda fields",
-    detail:
-      "Combines device GPS coordinates and an authoritative server timestamp with structured Ethiopian administrative location fields for consistent reporting.",
+    title: "Locate",
+    short: "GPS, server time & Ethiopian address",
+    meta: "City · Subcity · Woreda",
+    checks: ["Authoritative timestamp", "GPS pin lock", "Structured address"],
   },
   {
     step: 3,
-    title: "What Happened",
-    summary: "Guided loss narrative with offline draft auto-save",
-    detail:
-      "Structured prompts capture third-party details, injuries, and incident sequence while auto-saving locally so weak mobile connectivity never loses progress.",
+    title: "Describe",
+    short: "Guided narrative with offline auto-save",
+    meta: "Resilient on 3G / weak data",
+    checks: ["Local draft queue", "Third-party fields", "Zero lost input"],
   },
   {
     step: 4,
-    title: "Verified Evidence",
-    summary:
-      "In-app live camera, client-side WebP compression, EXIF & SHA-256 duplicate-hash check",
-    detail:
-      "Live camera capture preserves metadata, compresses photos client-side for Ethiopian mobile data, and checks SHA-256 image hashes against prior submissions.",
-    isMoat: true,
-    tag: "Tamper-Evident",
+    title: "Evidence",
+    short: "Live camera, WebP, EXIF & SHA-256 hash",
+    meta: "Tamper-Evident Moat",
+    moat: true,
+    checks: ["Live shutter only", "EXIF metadata lock", "Duplicate hash check"],
   },
   {
     step: 5,
-    title: "Claim Readiness",
-    summary:
-      "Conditional Ethiopian rules engine flags missing items (e.g., police report, receipts, ownership) pre-submit",
-    detail:
-      "Calculates a pre-submission completeness score based on loss type so incomplete files are fixed before they ever enter the insurer's triage queue.",
-    isMoat: true,
-    tag: "Claim Readiness",
+    title: "Readiness",
+    short: "Conditional rules block incomplete files",
+    meta: "Claim Readiness Gate",
+    moat: true,
+    checks: ["Police report trigger", "Receipt & ID check", "100% score pre-submit"],
   },
   {
     step: 6,
-    title: "Review & Submit",
-    summary:
-      "Audit-stamped PDF & CSV/JSON claim packet stored with local Ethiopian residency",
-    detail:
-      "Assembles a standardized, immutable intake packet ready for archival, audit review, and downstream surveyor or garage assignment.",
+    title: "Submit",
+    short: "Audit-stamped PDF + JSON claim packet",
+    meta: "Local Ethiopian residency",
+    checks: ["Immutable hash stamp", "PDF / CSV / JSON export", "Sovereign storage"],
   },
   {
     step: 7,
-    title: "Insurer Triage",
-    summary:
-      "Human-in-the-loop officer review alongside existing core systems (zero ERP replacement)",
-    detail:
-      "Claims officers review evidence flags, completeness status, and packet exports side-by-side with existing core insurance workflows—retaining 100% authority.",
+    title: "Triage",
+    short: "Officer review beside existing ERP",
+    meta: "Human-in-the-loop",
+    checks: ["Zero ERP replacement", "Flagged evidence view", "100% insurer control"],
   },
   {
     step: 8,
-    title: "Resolution & SMS",
-    summary: "Garage/assessor coordination and automated SMS status updates",
-    detail:
-      "Keeps policyholders, brokers, and repair partners informed through clear milestone updates, reducing repetitive inbound status calls to branches.",
+    title: "Resolve",
+    short: "Garage handoff & automated SMS updates",
+    meta: "Transparent tracking",
+    checks: ["Assessor dispatch", "Milestone SMS alerts", "Fewer status calls"],
   },
 ];
 
-export interface ComparisonRow {
-  capability: string;
-  whatsapp: string;
-  googleForm: string;
-  pick: string;
-}
-
-export const COMPARISON_ROWS: ComparisonRow[] = [
-  {
-    capability: "Evidentiary Integrity",
-    whatsapp: "Strips EXIF; easy to send old gallery photos",
-    googleForm: "Static uploads; zero time/location check",
-    pick: "Live camera + server timestamp + GPS + EXIF verification",
-  },
-  {
-    capability: "Duplicate / Fraud Flagging",
-    whatsapp: "None",
-    googleForm: "None",
-    pick: "SHA-256 hashing flags recycled damage photos & receipts",
-  },
-  {
-    capability: "Local Ethiopian Rules",
-    whatsapp: "Unstructured chat threads",
-    googleForm: "Static fields only",
-    pick: "Conditional rules (police report triggers, city/subcity/woreda)",
-  },
-  {
-    capability: "Low-Bandwidth & Inclusion",
-    whatsapp: "Heavy media fails on weak data",
-    googleForm: "Drops progress offline",
-    pick: "Offline queue, WebP compression, Amharic/English, branch-assisted mode",
-  },
-  {
-    capability: "Regulatory & Hosting",
-    whatsapp: "Offshore servers; no audit trail",
-    googleForm: "Offshore servers",
-    pick: "Local Ethiopian hosting (Proc. 1321/2024) + NBE SIB/56/2022 audit logs",
-  },
-];
+export const COMPARISON_ROWS = [
+  { cap: "Evidence Integrity", wa: "Strips EXIF", form: "Static upload", pick: "Live camera · GPS · EXIF" },
+  { cap: "Duplicate Detection", wa: "None", form: "None", pick: "SHA-256 hash check" },
+  { cap: "Ethiopian Rules", wa: "Free-text chat", form: "Static fields", pick: "Police trigger · Woreda" },
+  { cap: "Low-Bandwidth & Amharic", wa: "Drops heavy media", form: "No offline mode", pick: "Offline queue · WebP · EN/አማ" },
+  { cap: "Sovereign Audit Logs", wa: "Offshore servers", form: "Offshore servers", pick: "Local hosting · SIB/56/2022" },
+] as const;
 
 export interface PricingTier {
   id: string;
@@ -202,96 +134,71 @@ export interface PricingTier {
   volume: string;
   price: string;
   unit: string;
-  included: string;
+  note: string;
   overage: string;
-  highlight?: boolean;
-  ctaLabel: string;
-  inquiryType: InquiryType;
   badge?: string;
+  highlight?: boolean;
+  inquiryType: InquiryType;
 }
 
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "pilot",
-    name: "12-Week Evaluation MOU",
-    volume: "≤300 pilot claims · 1–2 Addis branches",
+    name: "Evaluation MOU",
+    volume: "≤300 claims · 1–2 branches",
     price: "ETB 0",
-    unit: "upfront cash",
-    included: "Shadow intake + operational triage pilot",
-    overage: "20% Year-1 Founding Partner discount on conversion",
-    ctaLabel: "Explore Evaluation MOU",
+    unit: "12 weeks",
+    note: "Shadow intake + live triage",
+    overage: "20% Year-1 partner discount",
+    badge: "Zero-Cash",
     inquiryType: "mou",
-    badge: "Zero-Cash Entry",
   },
   {
     id: "starter",
     name: "Starter",
     volume: "<3,500 claims/yr",
-    price: "ETB 65,000",
+    price: "ETB 65K",
     unit: "/mo",
-    included: "1,800 claims/yr included",
-    overage: "+ ETB 250 per additional claim",
-    ctaLabel: "Request Demo",
+    note: "1,800 claims/yr included",
+    overage: "ETB 250 / extra claim",
     inquiryType: "demo",
   },
   {
     id: "standard",
     name: "Standard",
     volume: "5,000–15,000 claims/yr",
-    price: "ETB 135,000",
+    price: "ETB 135K",
     unit: "/mo",
-    included: "5,400 claims/yr included",
-    overage: "+ ETB 180 per additional claim",
+    note: "5,400 claims/yr included",
+    overage: "ETB 180 / extra claim",
+    badge: "Benchmark",
     highlight: true,
-    ctaLabel: "Request Demo",
     inquiryType: "demo",
-    badge: "ROI Benchmark",
   },
   {
     id: "enterprise",
-    name: "Enterprise / National SOE",
+    name: "Enterprise / SOE",
     volume: ">15,000 claims/yr",
-    price: "ETB 250,000",
+    price: "ETB 250K",
     unit: "/mo",
-    included: "12,000 claims/yr included",
-    overage: "+ ETB 120 overage + API/on-prem setup",
-    ctaLabel: "Request Demo",
+    note: "12,000 claims/yr + API",
+    overage: "ETB 120 / extra + on-prem",
     inquiryType: "demo",
   },
 ];
 
 export const CONVERSION_GATES = [
-  { metric: "−40%", label: "intake-to-complete time" },
-  { metric: "−25%", label: "missing-info follow-ups" },
-  { metric: "≥65%", label: "digital completion rate" },
-  { metric: "≥80%", label: "satisfaction score" },
+  { metric: "−40%", label: "Intake time" },
+  { metric: "−25%", label: "Follow-ups" },
+  { metric: "≥65%", label: "Digital rate" },
+  { metric: "≥80%", label: "Satisfaction" },
 ] as const;
 
 export const COMPLIANCE_ITEMS = [
-  {
-    code: "NBE Directive No. SIB/56/2022",
-    title: "ICT Security & Audit Readiness",
-    description:
-      "INSA-aligned security hardening, immutable audit logs, automated backups, and detached disaster-recovery readiness.",
-  },
-  {
-    code: "Proclamation No. 1321/2024",
-    title: "Personal Data Protection",
-    description:
-      "Local Ethiopian hosting option (Ethio Telecom Telecloud / insurer on-prem) and strict human-in-the-loop review.",
-  },
-  {
-    code: "Proclamation No. 746/2012",
-    title: "Strict Non-Underwriting Boundary",
-    description:
-      "Software intake layer only—licensed insurers and surveyors retain 100% underwriting, liability, and adjudication control.",
-  },
-  {
-    code: "Proc. 1333/2024 & NBE FS/01/2026",
-    title: "SOE Procurement & Sandbox Ready",
-    description:
-      "Zero-cash pilot MOU plus CapEx/AMC licensing option and eligibility for joint regulatory sandbox testing.",
-  },
+  { code: "SIB/56/2022", title: "ICT Security", desc: "INSA-aligned hardening, audit logs & DR" },
+  { code: "Proc. 1321/2024", title: "Data Protection", desc: "Local Telecloud / on-prem hosting ready" },
+  { code: "Proc. 746/2012", title: "Non-Underwriting", desc: "Insurers keep 100% adjudication control" },
+  { code: "FS/01/2026", title: "Sandbox & SOE", desc: "Zero-cash MOU · CapEx + AMC option" },
 ] as const;
 
 export const ROLE_OPTIONS = [

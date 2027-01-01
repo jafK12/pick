@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import {
-  AlertTriangle,
-  Building2,
+  ArrowRight,
   Camera,
+  Check,
   CheckCircle2,
   ClipboardCheck,
-  Clock,
   FileText,
   Landmark,
   Lock,
@@ -16,7 +15,6 @@ import {
   Scale,
   Send,
   ShieldCheck,
-  Star,
   UserCheck,
   X,
 } from "lucide-react";
@@ -52,13 +50,13 @@ const COMPLIANCE_ICONS = [ShieldCheck, Lock, Scale, Landmark];
 
 export function PickLandingPage() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [selectedStage, setSelectedStage] = useState<number>(4);
+  const [selected, setSelected] = useState(4);
   const [modalOpen, setModalOpen] = useState(false);
   const [inquiryType, setInquiryType] = useState<InquiryType>("demo");
 
   const hero = HERO_COPY[locale];
-  const activeStage =
-    PIPELINE_STAGES.find((stage) => stage.step === selectedStage) ?? PIPELINE_STAGES[3];
+  const active = PIPELINE_STAGES.find((s) => s.step === selected) ?? PIPELINE_STAGES[3];
+  const ActiveIcon = STAGE_ICONS[active.step - 1];
 
   const openModal = (type: InquiryType) => {
     setInquiryType(type);
@@ -67,69 +65,63 @@ export function PickLandingPage() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-[#334155]">
-      <Navbar
-        locale={locale}
-        onLocaleChange={setLocale}
-        onOpenModal={openModal}
-      />
+      <Navbar locale={locale} onLocaleChange={setLocale} onOpenModal={openModal} />
 
       <main className="flex-1">
-        {/* 2. HERO SECTION (2-Column Split) */}
-        <section className="bg-white border-b border-[#E2E8F0]">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        {/* HERO */}
+        <section className="relative bg-white bg-arch-grid border-b border-slate-200 overflow-hidden">
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(15,76,92,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(217,119,6,0.05),transparent_45%)]"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C6DCE2] bg-[#EEF5F7] px-3 py-1 text-xs font-semibold text-[#0F4C5C]">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[#15803D]"
-                    aria-hidden="true"
-                  />
-                  <span>{hero.eyebrow}</span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C6DCE2] bg-white px-3.5 py-1 text-xs font-semibold text-[#0F4C5C] shadow-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" aria-hidden="true" />
+                  {hero.badge}
                 </div>
 
                 <h1
                   lang={locale}
-                  className={`mt-5 font-bold tracking-[-0.03em] text-[#0F172A] ${
+                  className={`mt-6 font-bold tracking-[-0.035em] text-[#0F172A] ${
                     locale === "am"
-                      ? "text-3xl sm:text-4xl lg:text-[40px] leading-[1.35]"
-                      : "text-3xl sm:text-4xl lg:text-[46px] leading-[1.12]"
+                      ? "text-4xl sm:text-5xl leading-[1.28]"
+                      : "text-4xl sm:text-5xl lg:text-[58px] leading-[1.04]"
                   }`}
                 >
                   {hero.headline}
+                  <span className="block text-[#0F4C5C]">{hero.accentLine}</span>
                 </h1>
 
                 <p
                   lang={locale}
-                  className={`mt-5 text-[#334155] max-w-xl ${
-                    locale === "am"
-                      ? "text-base sm:text-[17px] leading-[1.75]"
-                      : "text-base sm:text-lg leading-relaxed"
+                  className={`mt-6 max-w-lg text-slate-600 ${
+                    locale === "am" ? "text-base sm:text-lg leading-[1.7]" : "text-base sm:text-[18px] leading-relaxed"
                   }`}
                 >
                   {hero.subheadline}
                 </p>
 
-                <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => openModal("demo")}
-                    className="inline-flex items-center justify-center rounded-lg bg-[#0F4C5C] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#16657A] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#0F4C5C] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#16657A] cursor-pointer"
                   >
                     {hero.primaryCta}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <a
                     href="#pilot"
-                    className="inline-flex items-center justify-center rounded-lg border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F4C5C] hover:text-[#0F4C5C]"
+                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#0F4C5C] hover:text-[#0F4C5C]"
                   >
                     {hero.secondaryCta}
                   </a>
                 </div>
 
-                <p
-                  lang={locale}
-                  className="mt-5 text-xs font-medium text-[#64748B] leading-relaxed"
-                >
-                  {hero.microTrust}
+                <p lang={locale} className="mt-6 text-xs font-medium text-slate-500">
+                  {hero.trust}
                 </p>
               </div>
 
@@ -140,288 +132,256 @@ export function PickLandingPage() {
           </div>
         </section>
 
-        {/* 3. NATIONAL MARKET CONTEXT STRIP */}
-        <section
-          aria-label="Ethiopian insurance market context"
-          className="bg-[#F8FAFC] border-b border-[#E2E8F0]"
-        >
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
-              <span className="font-semibold text-[#0F172A]">
-                Ethiopian Insurance Market Context
-              </span>
-              <span>
-                Built for compatibility with Ethiopian Insurance Corporation (EIC) &amp;
-                private insurers — no insurer contract signed yet
-              </span>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {MARKET_METRICS.map((metric) => {
-                const valueColor =
-                  metric.tone === "teal"
-                    ? "text-[#0F4C5C]"
-                    : metric.tone === "amber"
-                      ? "text-[#D97706]"
-                      : metric.tone === "green"
-                        ? "text-[#15803D]"
-                        : "text-[#0F172A]";
-
-                return (
-                  <div
-                    key={metric.value}
-                    className="rounded-xl border border-[#E2E8F0] bg-white p-5"
+        {/* MARKET CONTEXT STRIP */}
+        <section aria-label="Market context" className="bg-[#092C36] text-white">
+          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:divide-x lg:divide-white/10">
+              {MARKET_METRICS.map((item, i) => (
+                <div key={item.label} className={i > 0 ? "lg:pl-8" : ""}>
+                  <p
+                    className={`text-3xl sm:text-4xl font-bold tracking-[-0.03em] tabular-nums ${
+                      item.tone === "amber"
+                        ? "text-amber-400"
+                        : item.tone === "green"
+                          ? "text-emerald-400"
+                          : "text-white"
+                    }`}
                   >
-                    <p
-                      className={`text-2xl sm:text-[28px] font-bold tracking-[-0.025em] tabular-nums ${valueColor}`}
-                    >
-                      {metric.value}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-[#0F172A]">
-                      {metric.label}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
-                      {metric.detail}
-                    </p>
-                  </div>
-                );
-              })}
+                    {item.value}
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold text-white">{item.label}</p>
+                  <p className="mt-0.5 text-xs text-slate-400">{item.sub}</p>
+                </div>
+              ))}
             </div>
+            <p className="mt-8 pt-5 border-t border-white/10 text-[11px] text-slate-400">
+              Market context only — built for EIC &amp; private insurer compatibility. No insurer contract signed yet.
+            </p>
           </div>
         </section>
 
-        {/* 4. THE PROBLEM WE SOLVE */}
-        <section id="problem" className="bg-white border-b border-[#E2E8F0] scroll-mt-16">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                Claims are where insurance proves its value—and where manual intake
-                breaks down.
-              </h2>
-              <p className="mt-3 text-base text-[#64748B] leading-relaxed">
-                Across motor and commercial MSME lines, settlement delays and fraud
-                exposure begin in the first hour after a loss—before a claims officer
-                ever sees the file.
+        {/* PROBLEM: BEFORE -> AFTER */}
+        <section id="problem" className="bg-white border-b border-slate-200 scroll-mt-16">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
+                The Problem
               </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-900">
+                Manual intake leaks time and money.
+              </h2>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <article className="rounded-2xl border border-[#E2E8F0] border-l-4 border-l-[#0F4C5C] bg-[#F8FAFC] p-7">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#C6DCE2] bg-white text-[#0F4C5C]">
-                    <Clock className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#0F172A]">
-                    Incomplete Files &amp; Slow Recovery
-                  </h3>
-                </div>
-                <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
-                  Walk-in forms, phone calls, and scattered messaging photos leave
-                  policyholders guessing which documents are required, causing weeks of
-                  manual follow-ups that stall MSME working capital (retail shops, cafés,
-                  workshops, small manufacturers).
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Today · Fragmented
                 </p>
-              </article>
+                <h3 className="mt-2 text-xl font-bold text-slate-900">
+                  Incomplete files stall recovery.
+                </h3>
+                <ul className="mt-5 space-y-3 text-sm text-slate-600">
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    Walk-in paper forms &amp; repeated phone follow-ups
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    MSME working capital frozen for weeks
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    839+ branches handling inconsistent dossiers
+                  </li>
+                </ul>
+              </div>
 
-              <article className="rounded-2xl border border-[#E2E8F0] border-l-4 border-l-[#D97706] bg-[#F8FAFC] p-7">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#F3D19A] bg-white text-[#D97706]">
-                    <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#0F172A]">
-                    Unverified Evidence &amp; Claims Leakage
-                  </h3>
-                </div>
-                <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
-                  Messaging apps strip EXIF metadata and make recycled damage photos or
-                  altered receipts easy to slip through—driving up loss ratios across
-                  high-volume motor portfolios and 839+ insurer branches nationwide.
+              <div className="rounded-2xl border border-[#F3D19A] bg-[#FEF6E7]/50 p-7 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#D97706]">
+                  Leakage Exposure
                 </p>
-              </article>
+                <h3 className="mt-2 text-xl font-bold text-slate-900">
+                  Unverified photos inflate loss ratios.
+                </h3>
+                <ul className="mt-5 space-y-3 text-sm text-slate-700">
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                    WhatsApp strips EXIF timestamp &amp; GPS data
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                    Old damage photos &amp; altered receipts slip through
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <X className="h-4 w-4 shrink-0 text-[#D97706]" aria-hidden="true" />
+                    No duplicate-image check across claims
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. EIGHT-STAGE GUIDED FNOL PIPELINE */}
-        <section
-          id="how-it-works"
-          className="bg-[#F8FAFC] border-b border-[#E2E8F0] scroll-mt-16"
-        >
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-3xl">
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                  How PICK Works: 8 Stages From Incident to Transparent Resolution
-                </h2>
-                <p className="mt-3 text-base text-[#64748B] leading-relaxed">
-                  Select any stage to inspect its operational role. Stages 4 and 5 form
-                  PICK&apos;s evidentiary-integrity and pre-submission readiness moat.
+        {/* 8-STAGE WORKFLOW */}
+        <section id="workflow" className="bg-slate-50 border-b border-slate-200 scroll-mt-16">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
+                  8-Stage Digital FNOL
                 </p>
+                <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-900">
+                  Incident to resolution, structured.
+                </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#F3D19A] bg-[#FEF6E7] px-3 py-1 text-xs font-semibold text-[#92400E] whitespace-nowrap">
-                <Star className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]" aria-hidden="true" />
-                Anti-Fraud &amp; Readiness Core
+              <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#F3D19A] bg-[#FEF6E7] px-3 py-1 text-xs font-semibold text-[#92400E]">
+                Stages 4 &amp; 5 = Evidentiary Moat
               </span>
             </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PIPELINE_STAGES.map((stage, idx) => {
-                const Icon = STAGE_ICONS[idx];
-                const isSelected = selectedStage === stage.step;
-
+            {/* Interactive Step Tabs */}
+            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+              {PIPELINE_STAGES.map((stage) => {
+                const isSelected = stage.step === selected;
                 return (
                   <button
                     key={stage.step}
                     type="button"
-                    onClick={() => setSelectedStage(stage.step)}
+                    onClick={() => setSelected(stage.step)}
                     aria-pressed={isSelected}
-                    className={`text-left rounded-xl border p-5 transition-colors flex flex-col justify-between cursor-pointer ${
-                      stage.isMoat
-                        ? isSelected
-                          ? "border-[#D97706] bg-[#FEF6E7]/70 ring-1 ring-[#D97706]"
-                          : "border-[#F3D19A] bg-white hover:bg-[#FEF6E7]/40"
-                        : isSelected
-                          ? "border-[#0F4C5C] bg-[#EEF5F7]/70 ring-1 ring-[#0F4C5C]"
-                          : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1]"
+                    className={`rounded-xl border px-3 py-3 text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? stage.moat
+                          ? "border-[#D97706] bg-[#FEF6E7] shadow-xs"
+                          : "border-[#0F4C5C] bg-[#0F4C5C] text-white shadow-xs"
+                        : stage.moat
+                          ? "border-[#F3D19A] bg-white hover:bg-[#FEF6E7]/50"
+                          : "border-slate-200 bg-white hover:border-slate-300"
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`inline-flex h-7 w-7 items-center justify-center rounded-md text-xs font-bold tabular-nums ${
-                            stage.isMoat
-                              ? "bg-[#FEF6E7] text-[#92400E] border border-[#F3D19A]"
-                              : "bg-[#EEF5F7] text-[#0F4C5C] border border-[#C6DCE2]"
-                          }`}
-                        >
-                          {stage.step}
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          {stage.isMoat && (
-                            <Star
-                              className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]"
-                              aria-label="Key differentiator"
-                            />
-                          )}
-                          <Icon
-                            className={`h-4 w-4 ${
-                              stage.isMoat ? "text-[#D97706]" : "text-[#0F4C5C]"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </div>
-
-                      <h3 className="mt-4 text-sm font-semibold text-[#0F172A]">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#334155]">
-                        {stage.summary}
-                      </p>
-                    </div>
-
-                    {stage.tag && (
-                      <div className="mt-4 pt-3 border-t border-[#F3D19A]/70">
-                        <span className="inline-flex items-center rounded bg-[#FEF6E7] px-2 py-0.5 text-[10px] font-semibold text-[#92400E]">
-                          {stage.tag}
-                        </span>
-                      </div>
-                    )}
+                    <span
+                      className={`text-[11px] font-bold tabular-nums ${
+                        isSelected
+                          ? stage.moat
+                            ? "text-[#D97706]"
+                            : "text-amber-300"
+                          : stage.moat
+                            ? "text-[#D97706]"
+                            : "text-slate-400"
+                      }`}
+                    >
+                      0{stage.step}
+                    </span>
+                    <p
+                      className={`mt-1 text-xs font-semibold truncate ${
+                        isSelected && !stage.moat ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      {stage.title}
+                    </p>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active stage detail panel */}
-            <div className="mt-6 rounded-xl border border-[#CBD5E1] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold text-[#0F4C5C]">
-                  Stage {activeStage.step} of 8 — {activeStage.title}
-                  {activeStage.isMoat ? " ★" : ""}
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#334155] max-w-4xl">
-                  {activeStage.detail}
-                </p>
+            {/* Active Stage Spotlight Card */}
+            <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-7 sm:p-9 shadow-sm grid gap-6 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-7 flex items-start gap-4">
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                    active.moat
+                      ? "bg-[#FEF6E7] text-[#D97706] border border-[#F3D19A]"
+                      : "bg-[#EEF5F7] text-[#0F4C5C] border border-[#C6DCE2]"
+                  }`}
+                >
+                  <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                      Step {active.step} / 8
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        active.moat
+                          ? "bg-[#FEF6E7] text-[#92400E]"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {active.meta}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+                    {active.title}
+                  </h3>
+                  <p className="mt-1.5 text-base text-slate-600">{active.short}</p>
+                </div>
               </div>
-              {activeStage.isMoat && (
-                <span className="inline-flex shrink-0 self-start sm:self-center items-center gap-1.5 rounded-full border border-[#F3D19A] bg-[#FEF6E7] px-3 py-1 text-xs font-semibold text-[#92400E]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#D97706]" aria-hidden="true" />
-                  {activeStage.tag}
-                </span>
-              )}
+
+              <ul className="md:col-span-5 grid gap-2.5">
+                {active.checks.map((c) => (
+                  <li
+                    key={c}
+                    className="flex items-center gap-2.5 rounded-xl bg-slate-50 border border-slate-100 px-4 py-2.5 text-sm font-medium text-slate-800"
+                  >
+                    <CheckCircle2
+                      className={`h-4 w-4 shrink-0 ${
+                        active.moat ? "text-[#D97706]" : "text-[#15803D]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {c}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* 6. WHY PICK IS NOT A GOOGLE FORM OR WHATSAPP BOT */}
-        <section
-          id="anti-fraud"
-          className="bg-white border-b border-[#E2E8F0] scroll-mt-16"
-        >
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                Why PICK Is Not a Google Form or WhatsApp Bot
-              </h2>
-              <p className="mt-3 text-base text-[#64748B] leading-relaxed">
-                Generic messaging channels and web forms collect files without verifying
-                integrity, enforcing Ethiopian claim rules, or maintaining sovereign audit
-                trails.
+        {/* COMPARISON */}
+        <section id="compare" className="bg-white border-b border-slate-200 scroll-mt-16">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
+                Anti-Fraud Moat
               </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-900">
+                Not a form. Not a chat bot.
+              </h2>
             </div>
 
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-[#CBD5E1] bg-white">
-              <table className="w-full min-w-[740px] border-collapse text-left">
+            <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200">
+              <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
-                    <th className="py-4 px-5 text-xs font-semibold text-[#0F172A] w-[22%]">
-                      Capability
-                    </th>
-                    <th className="py-4 px-5 text-xs font-semibold text-[#64748B] w-[24%]">
-                      WhatsApp / Telegram
-                    </th>
-                    <th className="py-4 px-5 text-xs font-semibold text-[#64748B] w-[22%]">
-                      Google Form
-                    </th>
-                    <th className="py-4 px-5 text-xs font-semibold text-[#0F4C5C] bg-[#EEF5F7] border-l border-[#C6DCE2] w-[32%]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="h-4 w-4 text-[#0F4C5C]" aria-hidden="true" />
-                        PICK Platform
-                      </span>
+                  <tr className="border-b border-slate-200 bg-slate-50">
+                    <th className="py-4 px-5 font-semibold text-slate-900">Capability</th>
+                    <th className="py-4 px-5 font-medium text-slate-500">WhatsApp / TG</th>
+                    <th className="py-4 px-5 font-medium text-slate-500">Google Form</th>
+                    <th className="py-4 px-5 font-semibold text-white bg-[#0F4C5C]">
+                      PICK Platform
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] text-sm">
-                  {COMPARISON_ROWS.map((row) => (
-                    <tr key={row.capability} className="align-top">
-                      <th className="py-4 px-5 font-semibold text-[#0F172A]">
-                        {row.capability}
-                      </th>
-                      <td className="py-4 px-5 text-[#64748B]">
-                        <span className="inline-flex items-start gap-2">
-                          <X
-                            className="h-4 w-4 mt-0.5 shrink-0 text-[#94A3B8]"
-                            aria-hidden="true"
-                          />
-                          <span>{row.whatsapp}</span>
+                <tbody className="divide-y divide-slate-100">
+                  {COMPARISON_ROWS.map((r) => (
+                    <tr key={r.cap}>
+                      <th className="py-4 px-5 font-semibold text-slate-900">{r.cap}</th>
+                      <td className="py-4 px-5 text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <X className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                          {r.wa}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-[#64748B]">
-                        <span className="inline-flex items-start gap-2">
-                          <Minus
-                            className="h-4 w-4 mt-0.5 shrink-0 text-[#94A3B8]"
-                            aria-hidden="true"
-                          />
-                          <span>{row.googleForm}</span>
+                      <td className="py-4 px-5 text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Minus className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                          {r.form}
                         </span>
                       </td>
-                      <td className="py-4 px-5 font-medium text-[#0F172A] bg-[#EEF5F7]/50 border-l border-[#C6DCE2]">
-                        <span className="inline-flex items-start gap-2">
-                          <CheckCircle2
-                            className="h-4 w-4 mt-0.5 shrink-0 text-[#15803D]"
-                            aria-hidden="true"
-                          />
-                          <span>{row.pick}</span>
+                      <td className="py-4 px-5 font-semibold text-[#0F172A] bg-[#EEF5F7]/70">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Check className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+                          {r.pick}
                         </span>
                       </td>
                     </tr>
@@ -432,158 +392,92 @@ export function PickLandingPage() {
           </div>
         </section>
 
-        {/* 7. INTERACTIVE INSURER ROI CALCULATOR + PROVISIONAL PRICING */}
-        <section
-          id="roi-pricing"
-          className="bg-[#F8FAFC] border-b border-[#E2E8F0] scroll-mt-16"
-        >
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                ROI &amp; Provisional Pricing Built Around Loss-Ratio Economics
-              </h2>
-              <p className="mt-3 text-base text-[#64748B] leading-relaxed">
-                Adjust the portfolio assumptions below to model annual intake savings and
-                fraud-leakage reduction alongside provisional B2B2C licensing tiers.
+        {/* ROI & PRICING */}
+        <section id="roi" className="bg-slate-50 border-b border-slate-200 scroll-mt-16">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="max-w-2xl mb-10">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
+                Economics
               </p>
+              <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-slate-900">
+                Pays back in 5 months.
+              </h2>
             </div>
 
             <RoiCalculator onOpenModal={openModal} />
           </div>
         </section>
 
-        {/* 8. TWO-STAGE 12-WEEK PILOT & REGULATORY COMPLIANCE */}
-        <section
-          id="pilot"
-          className="bg-white border-b border-[#E2E8F0] scroll-mt-16"
-        >
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="grid gap-12 lg:grid-cols-12">
-              {/* Left Column: Two-Stage Controlled Pilot */}
+        {/* PILOT & COMPLIANCE */}
+        <section id="pilot" className="bg-white scroll-mt-16">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+            <div className="grid gap-14 lg:grid-cols-12">
+              {/* Pilot */}
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-1.5 rounded-md border border-[#C6DCE2] bg-[#EEF5F7] px-2.5 py-1 text-xs font-semibold text-[#0F4C5C]">
-                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Zero Core-ERP Risk
-                </div>
-                <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                  Two-Stage Controlled Pilot
-                </h2>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
-                  Zero-Cash Evaluation MOU removes upfront SOE and private procurement
-                  deadlock in exchange for a named Claims Manager focal point, weekly
-                  testing, and Week 1–2 baseline timestamps.
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
+                  12-Week Controlled Pilot
                 </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-slate-900">
+                  Zero ERP risk. Zero upfront cash.
+                </h2>
 
-                <div className="mt-7 space-y-4">
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#0F4C5C]">
-                        Stage 1 · Weeks 1–6
-                      </span>
-                      <span className="rounded bg-white border border-[#E2E8F0] px-2 py-0.5 text-[11px] font-medium text-[#64748B]">
-                        Shadow Intake
-                      </span>
+                <div className="mt-8 space-y-4">
+                  <div className="flex gap-4 rounded-2xl border border-slate-200 p-5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF5F7] text-xs font-bold text-[#0F4C5C] tabular-nums">
+                      W1–6
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">Shadow Intake</h3>
+                      <p className="mt-1 text-xs text-slate-600">
+                        Manual baseline + parallel intake across 1–2 Addis branches.
+                      </p>
                     </div>
-                    <h3 className="mt-2 text-base font-semibold text-[#0F172A]">
-                      Audited manual baseline + parallel intake
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                      Run PICK alongside existing forms across 1–2 Addis Ababa branches
-                      to capture verified cycle-time and missing-document baselines with
-                      zero disruption to live payouts.
-                    </p>
                   </div>
-
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#0F4C5C]">
-                        Stage 2 · Weeks 7–12
-                      </span>
-                      <span className="rounded bg-[#EDF7F0] border border-[#B8DFC4] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
-                        Live Triage
-                      </span>
+                  <div className="flex gap-4 rounded-2xl border border-slate-200 p-5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EDF7F0] text-xs font-bold text-[#15803D] tabular-nums">
+                      W7–12
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">Live Triage</h3>
+                      <p className="mt-1 text-xs text-slate-600">
+                        Operational triage &amp; garage/assessor handoff.
+                      </p>
                     </div>
-                    <h3 className="mt-2 text-base font-semibold text-[#0F172A]">
-                      Approved operational triage &amp; handoff
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                      Enable structured claims-officer triage packets and coordinated
-                      garage/assessor handoff across the controlled pilot cohort.
-                    </p>
                   </div>
                 </div>
 
-                {/* Conversion Gate */}
-                <div className="mt-6 rounded-xl border border-[#C6DCE2] bg-[#EEF5F7]/60 p-5">
-                  <p className="text-xs font-semibold text-[#0F172A]">
-                    Pre-agreed Conversion Gate (hit ≥3 of 4 targets)
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    {CONVERSION_GATES.map((gate) => (
-                      <div
-                        key={gate.label}
-                        className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2.5"
-                      >
-                        <p className="text-lg font-bold text-[#15803D] tabular-nums">
-                          {gate.metric}
-                        </p>
-                        <p className="text-xs text-[#334155] leading-tight mt-0.5">
-                          {gate.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {CONVERSION_GATES.map((g) => (
+                    <div key={g.label} className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-3 text-center">
+                      <p className="text-xl font-bold text-[#15803D] tabular-nums">{g.metric}</p>
+                      <p className="mt-0.5 text-[11px] font-medium text-slate-600">{g.label}</p>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="mt-6">
-                  <button
-                    type="button"
-                    onClick={() => openModal("mou")}
-                    className="inline-flex items-center justify-center rounded-lg bg-[#0F4C5C] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16657A] cursor-pointer"
-                  >
-                    Explore 12-Week Evaluation MOU
-                  </button>
-                </div>
+                <p className="mt-2.5 text-[11px] text-slate-500">
+                  Conversion gate: hit ≥3 of 4 targets.
+                </p>
               </div>
 
-              {/* Right Column: Regulatory & Sovereign Compliance */}
+              {/* Compliance */}
               <div id="compliance" className="lg:col-span-6 scroll-mt-24">
-                <div className="inline-flex items-center gap-1.5 rounded-md border border-[#B8DFC4] bg-[#EDF7F0] px-2.5 py-1 text-xs font-semibold text-[#15803D]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Sovereign &amp; NBE Aligned
-                </div>
-                <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">
-                  Built for Ethiopian Regulatory &amp; Sovereign Requirements
-                </h2>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
-                  PICK operates strictly as an IT and claims-evidence intake layer. It
-                  does not underwrite risk, assess liability, or adjudicate payouts—licensed
-                  insurers retain 100% authority under NBE Proclamation No. 746/2012.
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#15803D]">
+                  Regulatory Alignment
                 </p>
+                <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-slate-900">
+                  Built for NBE &amp; sovereign rules.
+                </h2>
 
-                <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   {COMPLIANCE_ITEMS.map((item, idx) => {
                     const Icon = COMPLIANCE_ICONS[idx];
                     return (
-                      <article
-                        key={item.code}
-                        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 flex items-start gap-4"
-                      >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C6DCE2] bg-white text-[#0F4C5C]">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-[#0F4C5C]">
-                            {item.code}
-                          </p>
-                          <h3 className="mt-0.5 text-sm font-semibold text-[#0F172A]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#334155]">
-                            {item.description}
-                          </p>
-                        </div>
-                      </article>
+                      <div key={item.code} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                        <Icon className="h-5 w-5 text-[#0F4C5C]" aria-hidden="true" />
+                        <p className="mt-3 text-[11px] font-semibold text-[#0F4C5C]">{item.code}</p>
+                        <h3 className="mt-0.5 text-sm font-bold text-slate-900">{item.title}</h3>
+                        <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                      </div>
                     );
                   })}
                 </div>
@@ -591,74 +485,64 @@ export function PickLandingPage() {
             </div>
           </div>
         </section>
-      </main>
 
-      {/* 9. CLEAN FOOTER */}
-      <footer className="bg-[#0F172A] text-slate-300">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-8 pb-8 border-b border-slate-800">
-            <div className="max-w-md">
-              <PickMark inverted />
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                Digital First Notice of Loss (FNOL) and evidentiary-integrity software
-                helping Ethiopian insurers receive complete, tamper-evident claim files.
+        {/* FINAL CTA */}
+        <section className="bg-[#0F4C5C] bg-arch-grid-dark text-white">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em]">
+                See the live MVP.
+              </h2>
+              <p className="mt-2 text-sm text-slate-200">
+                15-minute executive walkthrough or zero-cash pilot scoping.
               </p>
             </div>
-
-            <div className="flex flex-col sm:flex-row gap-8 sm:gap-12">
-              <nav aria-label="Footer navigation" className="flex flex-col gap-2">
-                <p className="text-xs font-semibold text-white mb-1">Sections</p>
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm text-slate-400 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-
-              <div className="flex flex-col gap-2.5 items-start">
-                <p className="text-xs font-semibold text-white mb-1">Evaluation</p>
-                <button
-                  type="button"
-                  onClick={() => openModal("demo")}
-                  className="text-sm text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer"
-                >
-                  Request Live MVP Demo
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openModal("mou")}
-                  className="text-sm text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer"
-                >
-                  Explore 12-Week Evaluation MOU
-                </button>
-              </div>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => openModal("demo")}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0F4C5C] hover:bg-slate-100 cursor-pointer"
+              >
+                Request Demo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => openModal("mou")}
+                className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 cursor-pointer"
+              >
+                Explore MOU
+              </button>
             </div>
           </div>
+        </section>
+      </main>
 
-          <div className="pt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs text-slate-400 leading-relaxed">
-            <p className="max-w-3xl">
-              <span className="font-semibold text-slate-200">
-                Regulatory Disclaimer:
-              </span>{" "}
-              PICK is a digital claims-intake and workflow software platform, not a
-              licensed insurance company. It does not underwrite risk, assess liability,
-              or adjudicate payouts. Licensed insurers retain 100% regulatory authority
-              under NBE Proclamation No. 746/2012.
+      {/* FOOTER */}
+      <footer className="bg-[#092C36] text-slate-400 border-t border-white/10">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-white/10">
+            <PickMark inverted />
+            <nav className="flex flex-wrap gap-6 text-xs font-medium">
+              {NAV_LINKS.map((l) => (
+                <a key={l.href} href={l.href} className="hover:text-white transition-colors">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className="pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[11px] leading-relaxed">
+            <p className="max-w-2xl">
+              PICK is a digital claims-intake and workflow software platform, not a licensed
+              insurance company. Licensed insurers retain 100% authority under NBE Proclamation
+              No. 746/2012.
             </p>
             <p className="shrink-0">© {new Date().getFullYear()} PICK Platform</p>
           </div>
         </div>
       </footer>
 
-      <DemoModal
-        open={modalOpen}
-        inquiryType={inquiryType}
-        onClose={() => setModalOpen(false)}
-      />
+      <DemoModal open={modalOpen} inquiryType={inquiryType} onClose={() => setModalOpen(false)} />
     </div>
   );
 }
