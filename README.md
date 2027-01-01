@@ -1,8 +1,8 @@
-# PICK — Digital FNOL & Evidentiary-Integrity Platform
+# PICK — Free Damage Reporting App for Ethiopia
 
-Institutional B2B2C landing page for **PICK**, a working digital First Notice of Loss (FNOL) and evidentiary-integrity MVP built for Ethiopian insurers.
+Consumer-first landing page for **PICK**, a free mobile and web app (ETB 0) that helps policyholders in Ethiopia (drivers and small business owners) send a complete, verified damage report to their insurance company in minutes.
 
-> **Regulatory Notice:** PICK is an IT and claims-evidence intake software platform only. It does not underwrite risk, assess liability, or adjudicate payouts. Licensed insurers retain 100% regulatory authority under NBE Proclamation No. 746/2012.
+> **Regulatory Notice:** PICK is a free digital damage-reporting software tool—not a licensed insurance company. Your licensed insurer reviews, approves, and pays your claim.
 
 ## Tech Stack
 
@@ -18,8 +18,6 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
 ## Production Build
 
 ```bash
@@ -27,16 +25,6 @@ npm run lint
 npm run build
 ```
 
-The static bundle exports to `out/` with `output: "export"` configured in `next.config.ts`. Vercel serves the exported site automatically with no environment variables required.
+## Wiring Live Download Links
 
-## Key Sections
-
-- **Sticky Navbar** with English / Amharic (`EN | አማ`) toggle and Demo/MOU modal trigger
-- **Hero** with interactive mobile + insurer-triage split preview (Steps 4 & 5)
-- **National Market Context Strip** (Ethiopian market context metrics)
-- **Problem Statement** (incomplete files & unverified evidence)
-- **8-Stage Guided FNOL Pipeline** (interactive stage selector highlighting Stages 4 & 5)
-- **Comparison Matrix** (WhatsApp / Telegram vs. Google Form vs. PICK)
-- **Interactive Insurer ROI Estimator** & **Provisional Pricing Grid**
-- **Two-Stage 12-Week Pilot** & **Regulatory Compliance Overview**
-- **Interactive Demo / Evaluation MOU Modal** (double-blind safe, no personal PII)
+Set `androidUrl` (Play Store or direct APK URL) and `webAppUrl` in `src/lib/content.ts`.

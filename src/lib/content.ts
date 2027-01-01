@@ -1,210 +1,144 @@
 export type Locale = "en" | "am";
-export type InquiryType = "demo" | "mou";
+
+/** Wire real production URLs here when ready for public release */
+export const DOWNLOAD_LINKS = {
+  androidUrl: "", // e.g., Play Store URL or direct APK link
+  webAppUrl: "", // e.g., https://app.example.et
+} as const;
 
 export const NAV_LINKS = [
-  { href: "#problem", label: "Problem" },
-  { href: "#workflow", label: "Workflow" },
-  { href: "#compare", label: "Compare" },
-  { href: "#roi", label: "ROI" },
-  { href: "#compliance", label: "Compliance" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#who-its-for", label: "What You Can Report" },
+  { href: "#why-pick", label: "Why PICK" },
+  { href: "#faq", label: "FAQ" },
 ] as const;
 
 export const HERO_COPY: Record<
   Locale,
   {
-    badge: string;
+    eyebrow: string;
     headline: string;
-    accentLine: string;
     subheadline: string;
-    primaryCta: string;
-    secondaryCta: string;
-    trust: string;
+    androidCta: string;
+    webCta: string;
+    microNote: string;
+    navDownload: string;
   }
 > = {
   en: {
-    badge: "Working MVP · Built for Ethiopian Insurers",
-    headline: "Tamper-evident claims,",
-    accentLine: "from the first photo.",
+    eyebrow: "Free for Policyholders (ETB 0) · Addis Ababa & Ethiopia",
+    headline:
+      "Had an accident or shop damage? Send a complete report to your insurer in minutes.",
     subheadline:
-      "8-stage digital FNOL that replaces paper forms and WhatsApp chaos—without touching your core system.",
-    primaryCta: "Request MVP Demo",
-    secondaryCta: "12-Week Zero-Cash Pilot",
-    trust: "ETB 0 for policyholders · Local hosting ready · Non-underwriting IT layer",
+      "Skip the paper forms, branch queues, and endless back-and-forth calls. PICK guides you step-by-step to capture verified photos, location, and documents—so your claim arrives ready for review on day one.",
+    androidCta: "Download for Android",
+    webCta: "Report on Web App",
+    microNote: "100% Free for policyholders · Works offline · Amharic & English",
+    navDownload: "Download App",
   },
   am: {
-    badge: "ዝግጁ MVP · ለኢትዮጵያ መድን ድርጅቶች",
-    headline: "ማስረጃዊነቱ የተረጋገጠ",
-    accentLine: "የይገባኛል ጥያቄ።",
+    eyebrow: "ለመድን ገቢዎች ነፃ (ETB 0) · አዲስ አበባ እና ኢትዮጵያ",
+    headline:
+      "አደጋ ወይም የሱቅ ጉዳት ደርሶብዎታል? ሙሉ ሪፖርት በደቂቃዎች ውስጥ ለመድን ድርጅትዎ ይላኩ።",
     subheadline:
-      "ዋና ስርዓትዎን ሳይቀይሩ ወረቀትና የዋትስአፕ ፎቶዎችን የሚተካ 8-ደረጃ ዲጂታል FNOL መድረክ።",
-    primaryCta: "MVP ማሳያ ይጠይቁ",
-    secondaryCta: "የ12-ሳምንት ነፃ ሙከራ",
-    trust: "ለመድን ገቢዎች ETB 0 · ሀገር ውስጥ ማስተናገጃ ዝግጁ · የአደጋ ስሌት ያልሆነ",
+      "የወረቀት ቅጾችን፣ የቅርንጫፍ ወረፋዎችንና ተደጋጋሚ ስልኮችን ያስቀሩ። PICK የተረጋገጡ ፎቶዎችን፣ ቦታንና ሰነዶችን ደረጃ በደረጃ እንዲያያይዙ ይመራዎታል—የይገባኛል ጥያቄዎ በመጀመሪያው ቀን ለግምገማ ዝግጁ ሆኖ እንዲደርስ።",
+    androidCta: "ለአንድሮይድ ያውርዱ",
+    webCta: "በድረ-ገጽ ሪፖርት ያድርጉ",
+    microNote: "ለመድን ገቢዎች 100% ነፃ · ያለ ኢንተርኔት ይሰራል · አማርኛ እና እንግሊዝኛ",
+    navDownload: "መተግበሪያ ያውርዱ",
   },
 };
 
-export const MARKET_METRICS = [
-  { value: "ETB 14.4B", label: "Net incurred claims", sub: "+43% YoY · FY2025/26", tone: "teal" },
-  { value: ">50%", label: "Motor share", sub: "~90% loss ratios", tone: "amber" },
-  { value: "ETB 0", label: "Policyholder fee", sub: "Insurer-funded SaaS", tone: "slate" },
-  { value: "2.42×", label: "Modeled ROI", sub: "~5-mo payback · 0.373% BE", tone: "green" },
+export const REPORT_TYPES = [
+  {
+    id: "motor",
+    title: "Motor & Vehicle Accidents",
+    description:
+      "Capture accident scene photos, vehicle damage, exact subcity/woreda location, and traffic police report details right after a collision or theft—before memories fade or evidence is lost.",
+    tags: ["Collisions", "Theft", "Traffic police report"],
+  },
+  {
+    id: "msme",
+    title: "Small Businesses & Shops (MSMEs)",
+    description:
+      "Retail shops, cafés, restaurants, workshops, salons, and small warehouses can document property damage, equipment loss, receipts, and ownership papers cleanly so business recovery isn't delayed.",
+    tags: ["Shops & cafés", "Workshops", "Equipment & stock"],
+  },
 ] as const;
 
-export interface PipelineStage {
-  step: number;
-  title: string;
-  short: string;
-  meta: string;
-  moat?: boolean;
-  checks: string[];
-}
-
-export const PIPELINE_STAGES: PipelineStage[] = [
+export const STEPS = [
   {
-    step: 1,
-    title: "Select",
-    short: "Amharic/English policy & loss type",
-    meta: "Motor · MSME Commercial",
-    checks: ["Policy lookup", "Bilingual flow", "Zero misrouting"],
+    number: "01",
+    title: "Select Incident & Location",
+    description:
+      "Pick motor or business cover, mark exact time and Ethiopian location (city, subcity, woreda), and describe what happened.",
   },
   {
-    step: 2,
-    title: "Locate",
-    short: "GPS, server time & Ethiopian address",
-    meta: "City · Subcity · Woreda",
-    checks: ["Authoritative timestamp", "GPS pin lock", "Structured address"],
+    number: "02",
+    title: "Capture Verified Evidence",
+    description:
+      "Snap live in-app photos/videos (automatically compressed for mobile data) and attach your policy, receipts, ownership papers, or police report.",
   },
   {
-    step: 3,
-    title: "Describe",
-    short: "Guided narrative with offline auto-save",
-    meta: "Resilient on 3G / weak data",
-    checks: ["Local draft queue", "Third-party fields", "Zero lost input"],
+    number: "03",
+    title: "Instant Claim Readiness Check",
+    description:
+      "Before you submit, PICK automatically checks your file and tells you if anything required is missing—no more weeks of surprise follow-up calls.",
   },
   {
-    step: 4,
-    title: "Evidence",
-    short: "Live camera, WebP, EXIF & SHA-256 hash",
-    meta: "Tamper-Evident Moat",
-    moat: true,
-    checks: ["Live shutter only", "EXIF metadata lock", "Duplicate hash check"],
+    number: "04",
+    title: "Send & Track Status",
+    description:
+      "Submit your clean, timestamped digital claim file to your insurer and receive transparent status updates through resolution.",
   },
-  {
-    step: 5,
-    title: "Readiness",
-    short: "Conditional rules block incomplete files",
-    meta: "Claim Readiness Gate",
-    moat: true,
-    checks: ["Police report trigger", "Receipt & ID check", "100% score pre-submit"],
-  },
-  {
-    step: 6,
-    title: "Submit",
-    short: "Audit-stamped PDF + JSON claim packet",
-    meta: "Local Ethiopian residency",
-    checks: ["Immutable hash stamp", "PDF / CSV / JSON export", "Sovereign storage"],
-  },
-  {
-    step: 7,
-    title: "Triage",
-    short: "Officer review beside existing ERP",
-    meta: "Human-in-the-loop",
-    checks: ["Zero ERP replacement", "Flagged evidence view", "100% insurer control"],
-  },
-  {
-    step: 8,
-    title: "Resolve",
-    short: "Garage handoff & automated SMS updates",
-    meta: "Transparent tracking",
-    checks: ["Assessor dispatch", "Milestone SMS alerts", "Fewer status calls"],
-  },
-];
-
-export const COMPARISON_ROWS = [
-  { cap: "Evidence Integrity", wa: "Strips EXIF", form: "Static upload", pick: "Live camera · GPS · EXIF" },
-  { cap: "Duplicate Detection", wa: "None", form: "None", pick: "SHA-256 hash check" },
-  { cap: "Ethiopian Rules", wa: "Free-text chat", form: "Static fields", pick: "Police trigger · Woreda" },
-  { cap: "Low-Bandwidth & Amharic", wa: "Drops heavy media", form: "No offline mode", pick: "Offline queue · WebP · EN/አማ" },
-  { cap: "Sovereign Audit Logs", wa: "Offshore servers", form: "Offshore servers", pick: "Local hosting · SIB/56/2022" },
 ] as const;
 
-export interface PricingTier {
-  id: string;
-  name: string;
-  volume: string;
-  price: string;
-  unit: string;
-  note: string;
-  overage: string;
-  badge?: string;
-  highlight?: boolean;
-  inquiryType: InquiryType;
-}
-
-export const PRICING_TIERS: PricingTier[] = [
+export const WHY_PICK = [
   {
-    id: "pilot",
-    name: "Evaluation MOU",
-    volume: "≤300 claims · 1–2 branches",
-    price: "ETB 0",
-    unit: "12 weeks",
-    note: "Shadow intake + live triage",
-    overage: "20% Year-1 partner discount",
-    badge: "Zero-Cash",
-    inquiryType: "mou",
+    id: "docs",
+    title: "No Missing Documents",
+    description:
+      "Guided checklists tailored to Ethiopian claims rules so you know exactly what to attach on day one.",
   },
   {
-    id: "starter",
-    name: "Starter",
-    volume: "<3,500 claims/yr",
-    price: "ETB 65K",
-    unit: "/mo",
-    note: "1,800 claims/yr included",
-    overage: "ETB 250 / extra claim",
-    inquiryType: "demo",
+    id: "verified",
+    title: "Verified, Tamper-Evident Photos",
+    description:
+      "Live camera capture with GPS and server timestamps protects honest policyholders and speeds up insurer trust.",
   },
   {
-    id: "standard",
-    name: "Standard",
-    volume: "5,000–15,000 claims/yr",
-    price: "ETB 135K",
-    unit: "/mo",
-    note: "5,400 claims/yr included",
-    overage: "ETB 180 / extra claim",
-    badge: "Benchmark",
-    highlight: true,
-    inquiryType: "demo",
+    id: "network",
+    title: "Built for Ethiopian Networks",
+    description:
+      "Save drafts offline, compress photos automatically to save mobile data, and switch between English and Amharic anytime.",
   },
   {
-    id: "enterprise",
-    name: "Enterprise / SOE",
-    volume: ">15,000 claims/yr",
-    price: "ETB 250K",
-    unit: "/mo",
-    note: "12,000 claims/yr + API",
-    overage: "ETB 120 / extra + on-prem",
-    inquiryType: "demo",
+    id: "free",
+    title: "Always ETB 0 for You",
+    description:
+      "Reporting an incident through PICK is completely free for policyholders—whether you submit yourself or with branch/broker help.",
   },
-];
-
-export const CONVERSION_GATES = [
-  { metric: "−40%", label: "Intake time" },
-  { metric: "−25%", label: "Follow-ups" },
-  { metric: "≥65%", label: "Digital rate" },
-  { metric: "≥80%", label: "Satisfaction" },
 ] as const;
 
-export const COMPLIANCE_ITEMS = [
-  { code: "SIB/56/2022", title: "ICT Security", desc: "INSA-aligned hardening, audit logs & DR" },
-  { code: "Proc. 1321/2024", title: "Data Protection", desc: "Local Telecloud / on-prem hosting ready" },
-  { code: "Proc. 746/2012", title: "Non-Underwriting", desc: "Insurers keep 100% adjudication control" },
-  { code: "FS/01/2026", title: "Sandbox & SOE", desc: "Zero-cash MOU · CapEx + AMC option" },
-] as const;
-
-export const ROLE_OPTIONS = [
-  "Insurer Executive",
-  "Claims Manager",
-  "Fleet or MSME",
-  "Garage or Broker",
-  "Ecosystem Partner",
+export const FAQ_ITEMS = [
+  {
+    question: "Is PICK an insurance company?",
+    answer:
+      "No. PICK is a free digital damage-reporting app. Your licensed insurance company still reviews, approves, and pays your claim.",
+  },
+  {
+    question: "How much does PICK cost for policyholders?",
+    answer:
+      "ETB 0. Downloading the app and submitting a damage report is completely free.",
+  },
+  {
+    question: "What if my internet drops while reporting?",
+    answer:
+      "PICK saves your report as an offline draft and compresses your photos so you can finish and upload as soon as your connection returns.",
+  },
+  {
+    question: "What documents should I have ready?",
+    answer:
+      "Depending on your incident, PICK will guide you to attach photos/video of the damage, your policy details, receipts or invoices, ownership records, and a traffic police report when required.",
+  },
 ] as const;

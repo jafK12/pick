@@ -12,42 +12,38 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pick-picker-three.v
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "PICK — Digital FNOL & Evidentiary-Integrity Platform for Ethiopian Insurers",
+  title: "PICK — Free Damage Reporting App for Ethiopian Policyholders",
   description:
-    "PICK replaces walk-in paper forms, phone calls, and unstructured messaging photos with an 8-stage guided digital First Notice of Loss (FNOL) workflow built for Ethiopian insurers. Non-underwriting IT & claims-evidence intake software.",
+    "Send a complete, verified damage report to your insurance company in minutes. Free (ETB 0) for drivers and small businesses in Ethiopia. Works offline in Amharic and English.",
   keywords: [
-    "Digital FNOL",
-    "Ethiopia Insurtech",
-    "First Notice of Loss",
-    "Claims Intake Software",
-    "Evidentiary Integrity",
-    "Motor Insurance Claims Ethiopia",
-    "MSME Insurance Claims",
-    "NBE SIB/56/2022",
-    "Claims Readiness",
+    "PICK app Ethiopia",
+    "damage reporting app Ethiopia",
+    "car accident report Ethiopia",
+    "insurance claim app Addis Ababa",
+    "MSME shop damage report",
+    "free claims reporting app",
   ],
   openGraph: {
-    title: "PICK — Digital FNOL & Evidentiary Integrity for Ethiopian Insurers",
+    title: "PICK — Free Damage Reporting App for Ethiopia",
     description:
-      "Turn the first moments after an insured loss into a tamper-evident, complete claim file without replacing your core insurance system.",
+      "Had an accident or shop damage? Capture verified photos, location, and documents—so your claim arrives ready for review on day one.",
     url: siteUrl,
     siteName: "PICK",
     type: "website",
-    locale: "en_US",
     images: [
       {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "PICK Digital FNOL platform for Ethiopian insurers",
+        alt: "PICK — Free Damage Reporting App for Ethiopia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PICK — Digital FNOL & Evidentiary Integrity for Ethiopian Insurers",
+    title: "PICK — Free Damage Reporting App for Ethiopia",
     description:
-      "8-stage guided digital FNOL workflow cutting settlement delays and claims leakage for Ethiopian insurers.",
+      "Send a complete, verified damage report to your insurer in minutes. Free for policyholders (ETB 0).",
     images: ["/og-image.svg"],
   },
   icons: {

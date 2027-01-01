@@ -2,35 +2,34 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { NAV_LINKS, type InquiryType, type Locale } from "@/lib/content";
+import { HERO_COPY, NAV_LINKS, type Locale } from "@/lib/content";
 import { PickMark } from "./PickMark";
 
 interface NavbarProps {
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
-  onOpenModal: (type: InquiryType) => void;
 }
 
-export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
+export function Navbar({ locale, onLocaleChange }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const copy = HERO_COPY[locale];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label="PICK home">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+        <a href="#top" className="flex items-center gap-2.5 shrink-0" aria-label="PICK home">
           <PickMark />
-          <span className="hidden md:inline-block h-4 w-px bg-slate-200" aria-hidden="true" />
-          <span className="hidden md:inline-block text-xs font-medium text-slate-500">
-            Digital FNOL · Ethiopia
+          <span className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+            Claims Reporting App
           </span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-[13.5px] font-medium text-slate-600 transition-colors hover:text-[#0F4C5C]"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-[#0F4C5C] whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -40,7 +39,7 @@ export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
         <div className="flex items-center gap-2.5">
           <div
             role="group"
-            aria-label="Language"
+            aria-label="Language toggle"
             className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold"
           >
             <button
@@ -49,7 +48,7 @@ export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
               aria-pressed={locale === "en"}
               className={`rounded-full px-2.5 py-1 transition-all cursor-pointer ${
                 locale === "en"
-                  ? "bg-white text-[#0F4C5C] shadow-sm"
+                  ? "bg-white text-[#0F4C5C] shadow-xs"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -61,7 +60,7 @@ export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
               aria-pressed={locale === "am"}
               className={`rounded-full px-2.5 py-1 transition-all cursor-pointer ${
                 locale === "am"
-                  ? "bg-white text-[#0F4C5C] shadow-sm"
+                  ? "bg-white text-[#0F4C5C] shadow-xs"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -69,13 +68,12 @@ export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenModal("demo")}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F4C5C] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#16657A] cursor-pointer"
+          <a
+            href="#download"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0F4C5C] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#16657A] whitespace-nowrap"
           >
-            Request Demo
-          </button>
+            {copy.navDownload}
+          </a>
 
           <button
             type="button"
@@ -101,16 +99,13 @@ export function Navbar({ locale, onLocaleChange, onOpenModal }: NavbarProps) {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenModal("demo");
-            }}
-            className="mt-2 w-full rounded-full bg-[#0F4C5C] py-2.5 text-sm font-semibold text-white"
+          <a
+            href="#download"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 block w-full rounded-full bg-[#0F4C5C] py-2.5 text-center text-sm font-semibold text-white"
           >
-            Request Demo
-          </button>
+            {copy.navDownload}
+          </a>
         </div>
       )}
     </header>
