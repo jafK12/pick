@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="1200" height="10" fill="#0F4C5C"/>
-  <rect x="80" y="96" width="64" height="64" rx="16" fill="#0F4C5C"/>
-  <path d="M99 142V114h14.4c6.4 0 10.6 3.8 10.6 9.6s-4.2 9.8-10.6 9.8h-7.2V142H99zm7.2-14.6h6.4c2.6 0 4.2-1.4 4.2-3.8 0-2.2-1.6-3.6-4.2-3.6h-6.4v7.4z" fill="#FFFFFF"/>
-  <circle cx="128" cy="139" r="6" fill="#D97706"/>
-  <text x="164" y="142" fill="#0F172A" font-family="system-ui,-apple-system,sans-serif" font-size="44" font-weight="700" letter-spacing="-1">PICK</text>
-  <rect x="292" y="110" width="236" height="36" rx="18" fill="#EEF5F7" stroke="#C6DCE2"/>
-  <text x="410" y="134" text-anchor="middle" fill="#0F4C5C" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="600">Free Reporting App · ETB 0</text>
-  <text x="80" y="268" fill="#0F172A" font-family="system-ui,-apple-system,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">Had an accident or shop</text>
-  <text x="80" y="336" fill="#0F172A" font-family="system-ui,-apple-system,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">damage? Send a complete</text>
-  <text x="80" y="404" fill="#0F4C5C" font-family="system-ui,-apple-system,sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">report in minutes.</text>
-  <text x="80" y="476" fill="#334155" font-family="system-ui,-apple-system,sans-serif" font-size="24">100% Free for policyholders in Ethiopia · Works offline · Amharic &amp; English</text>
-  <rect x="80" y="526" width="270" height="44" rx="22" fill="#0F4C5C"/>
-  <text x="215" y="554" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="600">Download for Android</text>
-  <rect x="368" y="526" width="248" height="44" rx="22" fill="#FEF6E7" stroke="#F3D19A"/>
-  <text x="492" y="554" text-anchor="middle" fill="#92400E" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="600">Claim Ready · Verified</text>
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <text x="100" y="130" fill="#111111" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="700" letter-spacing="2">PICK</text>
+  <text x="100" y="290" fill="#111111" font-family="system-ui,-apple-system,sans-serif" font-size="72" font-weight="700" letter-spacing="-2.5">Damage reported,</text>
+  <text x="100" y="376" fill="#111111" font-family="system-ui,-apple-system,sans-serif" font-size="72" font-weight="700" letter-spacing="-2.5">ready on day one.</text>
+  <text x="100" y="452" fill="#747780" font-family="system-ui,-apple-system,sans-serif" font-size="26">Free damage-reporting app for policyholders in Ethiopia (ETB 0).</text>
+  <rect x="100" y="504" width="260" height="52" rx="26" fill="#111111"/>
+  <text x="230" y="537" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="500">Download for Android</text>
+  <circle cx="1020" cy="315" r="140" stroke="#E8EAED" stroke-width="1.5"/>
+  <circle cx="1020" cy="315" r="64" fill="#FFFFFF" stroke="#365cf5" stroke-width="2"/>
+  <circle cx="1020" cy="175" r="7" fill="#365cf5"/>
+  <circle cx="1153" cy="272" r="6" fill="#E8EAED" stroke="#747780" stroke-width="1.5"/>
+  <circle cx="887" cy="272" r="6" fill="#E8EAED" stroke="#747780" stroke-width="1.5"/>
 </svg>

@@ -34,25 +34,34 @@ export function InsurerPilotModal({ open, onClose }: InsurerPilotModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="insurer-modal-title"
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden"
+        className="w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden"
+        style={{
+          backgroundColor: "var(--bg-node)",
+          borderColor: "var(--border-hairline)",
+          color: "var(--ink-primary)",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h2 id="insurer-modal-title" className="text-base font-bold text-slate-900">
-            Insurer Parallel Pilot Onboarding
+        <div
+          className="flex items-center justify-between border-b px-6 py-4"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
+          <h2 id="insurer-modal-title" className="text-[15px] font-semibold">
+            For Licensed Insurers
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+            className="rounded-full p-1.5 cursor-pointer"
+            style={{ color: "var(--ink-secondary)" }}
           >
             <X className="h-4 w-4" />
           </button>
@@ -61,17 +70,23 @@ export function InsurerPilotModal({ open, onClose }: InsurerPilotModalProps) {
         <div className="p-6">
           {submitted ? (
             <div className="py-4 text-center space-y-3">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#EDF7F0] text-[#15803D]">
-                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              <div
+                className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border"
+                style={{
+                  borderColor: "var(--border-hairline)",
+                  color: "var(--accent)",
+                }}
+              >
+                <CheckCircle2 className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">Inquiry captured</h3>
-              <p className="text-sm text-slate-600">
-                Thank you, {org}. We recorded your institutional onboarding note ({email}).
+              <h3 className="text-base font-semibold">Inquiry captured</h3>
+              <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
+                Thank you, {org}. Institutional onboarding note recorded ({email}).
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-2 rounded-full bg-[#0F4C5C] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#16657A] cursor-pointer"
+                className="btn-pill-primary mt-2 py-2.5 text-sm"
               >
                 Done
               </button>
@@ -84,9 +99,10 @@ export function InsurerPilotModal({ open, onClose }: InsurerPilotModalProps) {
               }}
               className="space-y-4"
             >
-              <p className="text-sm text-slate-600 leading-relaxed">
-                For NBE-licensed insurers exploring a parallel, non-disruptive onboarding
-                pilot alongside existing claims systems.
+              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                PICK is a free digital damage-reporting app for policyholders.
+                Licensed insurers interested in receiving structured reports can
+                leave an institutional contact below.
               </p>
               <input
                 type="text"
@@ -95,7 +111,12 @@ export function InsurerPilotModal({ open, onClose }: InsurerPilotModalProps) {
                 onChange={(e) => setOrg(e.target.value)}
                 placeholder="Insurance company name"
                 aria-label="Insurance company name"
-                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F4C5C] focus:outline-none"
+                className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none"
+                style={{
+                  backgroundColor: "var(--bg-primary)",
+                  borderColor: "var(--border-strong)",
+                  color: "var(--ink-primary)",
+                }}
               />
               <input
                 type="email"
@@ -104,17 +125,18 @@ export function InsurerPilotModal({ open, onClose }: InsurerPilotModalProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Institutional email"
                 aria-label="Institutional email"
-                className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F4C5C] focus:outline-none"
+                className="w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none"
+                style={{
+                  backgroundColor: "var(--bg-primary)",
+                  borderColor: "var(--border-strong)",
+                  color: "var(--ink-primary)",
+                }}
               />
-              <p className="text-[11px] text-slate-500">
-                PICK is a damage-reporting software tool only—licensed insurers retain full
-                review and payout authority.
-              </p>
               <button
                 type="submit"
-                className="w-full rounded-full bg-[#0F4C5C] py-2.5 text-sm font-semibold text-white hover:bg-[#16657A] cursor-pointer"
+                className="btn-pill-primary w-full py-2.5 text-sm"
               >
-                Send Onboarding Inquiry
+                Send Note
               </button>
             </form>
           )}

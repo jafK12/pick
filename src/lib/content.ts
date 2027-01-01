@@ -1,144 +1,83 @@
 export type Locale = "en" | "am";
 
-/** Wire real production URLs here when ready for public release */
+/** Wire real Play Store / APK / Web App URLs here when publicly launched */
 export const DOWNLOAD_LINKS = {
-  androidUrl: "", // e.g., Play Store URL or direct APK link
-  webAppUrl: "", // e.g., https://app.example.et
+  androidUrl: "",
+  webAppUrl: "",
 } as const;
-
-export const NAV_LINKS = [
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#who-its-for", label: "What You Can Report" },
-  { href: "#why-pick", label: "Why PICK" },
-  { href: "#faq", label: "FAQ" },
-] as const;
 
 export const HERO_COPY: Record<
   Locale,
   {
-    eyebrow: string;
     headline: string;
-    subheadline: string;
-    androidCta: string;
-    webCta: string;
-    microNote: string;
-    navDownload: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    caption: string;
+    navCta: string;
   }
 > = {
   en: {
-    eyebrow: "Free for Policyholders (ETB 0) · Addis Ababa & Ethiopia",
-    headline:
-      "Had an accident or shop damage? Send a complete report to your insurer in minutes.",
-    subheadline:
-      "Skip the paper forms, branch queues, and endless back-and-forth calls. PICK guides you step-by-step to capture verified photos, location, and documents—so your claim arrives ready for review on day one.",
-    androidCta: "Download for Android",
-    webCta: "Report on Web App",
-    microNote: "100% Free for policyholders · Works offline · Amharic & English",
-    navDownload: "Download App",
+    headline: "Damage reported, ready on day one.",
+    subtitle:
+      "Skip paper forms, branch queues, and endless follow-up calls. Capture verified photos, exact location, and documents in minutes—free for every policyholder in Ethiopia.",
+    primaryCta: "Download for Android",
+    secondaryCta: "Open Web App",
+    caption: "ETB 0 for policyholders · Works offline · Amharic & English",
+    navCta: "Download App",
   },
   am: {
-    eyebrow: "ለመድን ገቢዎች ነፃ (ETB 0) · አዲስ አበባ እና ኢትዮጵያ",
-    headline:
-      "አደጋ ወይም የሱቅ ጉዳት ደርሶብዎታል? ሙሉ ሪፖርት በደቂቃዎች ውስጥ ለመድን ድርጅትዎ ይላኩ።",
-    subheadline:
-      "የወረቀት ቅጾችን፣ የቅርንጫፍ ወረፋዎችንና ተደጋጋሚ ስልኮችን ያስቀሩ። PICK የተረጋገጡ ፎቶዎችን፣ ቦታንና ሰነዶችን ደረጃ በደረጃ እንዲያያይዙ ይመራዎታል—የይገባኛል ጥያቄዎ በመጀመሪያው ቀን ለግምገማ ዝግጁ ሆኖ እንዲደርስ።",
-    androidCta: "ለአንድሮይድ ያውርዱ",
-    webCta: "በድረ-ገጽ ሪፖርት ያድርጉ",
-    microNote: "ለመድን ገቢዎች 100% ነፃ · ያለ ኢንተርኔት ይሰራል · አማርኛ እና እንግሊዝኛ",
-    navDownload: "መተግበሪያ ያውርዱ",
+    headline: "የጉዳት ሪፖርት፣ ከመጀመሪያው ቀን ዝግጁ።",
+    subtitle:
+      "የወረቀት ቅጾችን፣ የቅርንጫፍ ወረፋዎችንና ተደጋጋሚ ስልኮችን ያስቀሩ። የተረጋገጡ ፎቶዎችን፣ ትክክለኛ ቦታንና ሰነዶችን በደቂቃዎች ያያይዙ—ለሁሉም የኢትዮጵያ መድን ገቢዎች ነፃ።",
+    primaryCta: "ለአንድሮይድ ያውርዱ",
+    secondaryCta: "የድረ-ገጽ መተግበሪያ ክፈት",
+    caption: "ለመድን ገቢዎች ETB 0 · ያለ ኢንተርኔት ይሰራል · አማርኛ እና እንግሊዝኛ",
+    navCta: "መተግበሪያ ያውርዱ",
   },
 };
 
-export const REPORT_TYPES = [
+export const WORKFLOW_PILLS = [
+  "Incident & Subcity/Woreda",
+  "Live Verified Photos",
+  "Attach Policy & Police Report",
+  "Claim Readiness Check",
+  "Submit & Track SMS",
+] as const;
+
+export const HUB_NODES = [
+  { label: "Live Camera", x: 50, y: 12 },
+  { label: "GPS & Woreda", x: 86, y: 36 },
+  { label: "EXIF & Timestamp", x: 76, y: 82 },
+  { label: "Documents", x: 24, y: 82 },
+  { label: "Readiness Check", x: 14, y: 36 },
+] as const;
+
+export const FEATURES = [
   {
-    id: "motor",
-    title: "Motor & Vehicle Accidents",
+    id: "readiness",
+    title: "Instant Claim Readiness",
     description:
-      "Capture accident scene photos, vehicle damage, exact subcity/woreda location, and traffic police report details right after a collision or theft—before memories fade or evidence is lost.",
-    tags: ["Collisions", "Theft", "Traffic police report"],
+      "Know what's missing before you hit send. Guided Ethiopian checklists catch missing receipts, policy details, or police reports up front.",
   },
   {
-    id: "msme",
-    title: "Small Businesses & Shops (MSMEs)",
+    id: "tamper",
+    title: "Tamper-Evident Capture",
     description:
-      "Retail shops, cafés, restaurants, workshops, salons, and small warehouses can document property damage, equipment loss, receipts, and ownership papers cleanly so business recovery isn't delayed.",
-    tags: ["Shops & cafés", "Workshops", "Equipment & stock"],
+      "Live in-app camera photos with GPS, server timestamps, and duplicate checks protect honest policyholders and speed up insurer trust.",
+  },
+  {
+    id: "local",
+    title: "Built for Local Networks",
+    description:
+      "Works in Amharic and English, saves drafts offline when signal drops, and compresses photos automatically to save mobile data.",
   },
 ] as const;
 
-export const STEPS = [
-  {
-    number: "01",
-    title: "Select Incident & Location",
-    description:
-      "Pick motor or business cover, mark exact time and Ethiopian location (city, subcity, woreda), and describe what happened.",
-  },
-  {
-    number: "02",
-    title: "Capture Verified Evidence",
-    description:
-      "Snap live in-app photos/videos (automatically compressed for mobile data) and attach your policy, receipts, ownership papers, or police report.",
-  },
-  {
-    number: "03",
-    title: "Instant Claim Readiness Check",
-    description:
-      "Before you submit, PICK automatically checks your file and tells you if anything required is missing—no more weeks of surprise follow-up calls.",
-  },
-  {
-    number: "04",
-    title: "Send & Track Status",
-    description:
-      "Submit your clean, timestamped digital claim file to your insurer and receive transparent status updates through resolution.",
-  },
-] as const;
-
-export const WHY_PICK = [
-  {
-    id: "docs",
-    title: "No Missing Documents",
-    description:
-      "Guided checklists tailored to Ethiopian claims rules so you know exactly what to attach on day one.",
-  },
-  {
-    id: "verified",
-    title: "Verified, Tamper-Evident Photos",
-    description:
-      "Live camera capture with GPS and server timestamps protects honest policyholders and speeds up insurer trust.",
-  },
-  {
-    id: "network",
-    title: "Built for Ethiopian Networks",
-    description:
-      "Save drafts offline, compress photos automatically to save mobile data, and switch between English and Amharic anytime.",
-  },
-  {
-    id: "free",
-    title: "Always ETB 0 for You",
-    description:
-      "Reporting an incident through PICK is completely free for policyholders—whether you submit yourself or with branch/broker help.",
-  },
-] as const;
-
-export const FAQ_ITEMS = [
-  {
-    question: "Is PICK an insurance company?",
-    answer:
-      "No. PICK is a free digital damage-reporting app. Your licensed insurance company still reviews, approves, and pays your claim.",
-  },
-  {
-    question: "How much does PICK cost for policyholders?",
-    answer:
-      "ETB 0. Downloading the app and submitting a damage report is completely free.",
-  },
-  {
-    question: "What if my internet drops while reporting?",
-    answer:
-      "PICK saves your report as an offline draft and compresses your photos so you can finish and upload as soon as your connection returns.",
-  },
-  {
-    question: "What documents should I have ready?",
-    answer:
-      "Depending on your incident, PICK will guide you to attach photos/video of the damage, your policy details, receipts or invoices, ownership records, and a traffic police report when required.",
-  },
+export const AUDIENCE_LINES = [
+  "For the driver standing by the roadside in Addis Ababa.",
+  "For the shop owner trying to reopen tomorrow morning.",
+  "For the fleet manager tracking five vehicles at once.",
+  "For the family who just wants a fair, clear update.",
+  "For anyone tired of paper forms and missing files.",
 ] as const;

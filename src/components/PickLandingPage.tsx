@@ -1,412 +1,530 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Camera, CheckCircle2, Wifi } from "lucide-react";
 import {
-  Camera,
-  Car,
-  ChevronDown,
-  ClipboardCheck,
-  FileCheck2,
-  Globe,
-  Send,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Store,
-  Wifi,
-} from "lucide-react";
-import {
+  AUDIENCE_LINES,
   DOWNLOAD_LINKS,
-  FAQ_ITEMS,
+  FEATURES,
   HERO_COPY,
-  REPORT_TYPES,
-  STEPS,
-  WHY_PICK,
   type Locale,
 } from "@/lib/content";
 import { Navbar } from "./Navbar";
-import { PhoneMockup } from "./PhoneMockup";
-import { DownloadModal } from "./DownloadModal";
+import {
+  HubAndSpokeDiagram,
+  MiniBusinessHubDiagram,
+  MiniPipelineDiagram,
+  MiniTreeDiagram,
+  WorkflowNodeGraph,
+} from "./NodeDiagrams";
+import { InfoModal } from "./InfoModal";
 import { InsurerPilotModal } from "./InsurerPilotModal";
-import { PickMark } from "./PickMark";
 
-const STEP_ICONS = [ClipboardCheck, Camera, ShieldCheck, Send];
-const WHY_ICONS = [FileCheck2, ShieldCheck, Wifi, Sparkles];
+const FEATURE_ICONS = [CheckCircle2, Camera, Wifi];
 
 export function PickLandingPage() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [downloadModal, setDownloadModal] = useState<"android" | "web" | null>(null);
+  const [dark, setDark] = useState(false);
+  const [infoModal, setInfoModal] = useState<"android" | "web" | "privacy" | null>(null);
   const [insurerModal, setInsurerModal] = useState(false);
 
   const hero = HERO_COPY[locale];
 
-  const handleDownloadClick = (channel: "android" | "web") => {
+  // Sync theme state from DOM on mount
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  // Scroll-reveal observer
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("pick-theme", next ? "dark" : "light");
+    } catch {
+      /* ignore storage restrictions */
+    }
+  };
+
+  const handleDownload = (channel: "android" | "web") => {
     const url = channel === "android" ? DOWNLOAD_LINKS.androidUrl : DOWNLOAD_LINKS.webAppUrl;
     if (url) {
       window.open(url, "_blank", "noopener,noreferrer");
       return;
     }
-    setDownloadModal(channel);
+    setInfoModal(channel);
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-white text-[#334155]">
-      <Navbar locale={locale} onLocaleChange={setLocale} />
+    <div id="top" className="min-h-screen flex flex-col">
+      {/* 1. FROSTED-GLASS STICKY NAVBAR */}
+      <Navbar
+        locale={locale}
+        dark={dark}
+        onLocaleChange={setLocale}
+        onToggleTheme={toggleTheme}
+      />
 
       <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="relative bg-white bg-arch-grid border-b border-slate-200/80 overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(15,76,92,0.07),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(217,119,6,0.05),transparent_45%)]"
-            aria-hidden="true"
-          />
-          <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C6DCE2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F4C5C] shadow-xs">
-                  <span className="h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true" />
-                  <span>{hero.eyebrow}</span>
-                </div>
-
-                <h1
-                  lang={locale}
-                  className={`mt-6 font-bold tracking-[-0.03em] text-[#0F172A] ${
-                    locale === "am"
-                      ? "text-3xl sm:text-4xl lg:text-[42px] leading-[1.32]"
-                      : "text-3xl sm:text-5xl lg:text-[50px] leading-[1.1]"
-                  }`}
-                >
-                  {hero.headline}
-                </h1>
-
-                <p
-                  lang={locale}
-                  className={`mt-5 max-w-xl text-[#334155] ${
-                    locale === "am"
-                      ? "text-base sm:text-[17px] leading-[1.75]"
-                      : "text-base sm:text-lg leading-relaxed"
-                  }`}
-                >
-                  {hero.subheadline}
-                </p>
-
-                <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                  <a
-                    id="download-android"
-                    href="#download-android"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleDownloadClick("android");
-                    }}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F4C5C] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#16657A]"
-                  >
-                    <Smartphone className="h-5 w-5" aria-hidden="true" />
-                    <span>{hero.androidCta}</span>
-                  </a>
-                  <a
-                    id="open-web"
-                    href="#open-web"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleDownloadClick("web");
-                    }}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#0F4C5C] hover:text-[#0F4C5C]"
-                  >
-                    <Globe className="h-5 w-5 text-[#0F4C5C]" aria-hidden="true" />
-                    <span>{hero.webCta}</span>
-                  </a>
-                </div>
-
-                <p
-                  lang={locale}
-                  className="mt-5 text-xs font-medium text-[#64748B]"
-                >
-                  {hero.microNote}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5">
-                <PhoneMockup />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* WHO IT'S FOR — WHAT YOU CAN REPORT */}
+        {/* 2. HERO SECTION — Pure Centered Typography */}
         <section
-          id="who-its-for"
-          className="bg-[#F8FAFC] border-b border-slate-200/80 scroll-mt-16"
+          className="px-6 py-24 sm:py-32 lg:py-40"
+          style={{ backgroundColor: "var(--bg-primary)" }}
         >
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
-                What You Can Report
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-[#0F172A]">
-                Built for everyday drivers and small businesses in Ethiopia.
-              </h2>
+          <div className="mx-auto max-w-4xl text-center">
+            <h1
+              lang={locale}
+              className={locale === "am" ? "text-hero-am" : "text-hero"}
+            >
+              {hero.headline}
+            </h1>
+
+            <p
+              lang={locale}
+              className="mx-auto mt-7 max-w-2xl text-[18px] sm:text-[20px] leading-[1.6]"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              {hero.subtitle}
+            </p>
+
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <a
+                id="download-android"
+                href="#download-android"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleDownload("android");
+                }}
+                className="btn-pill-primary w-full sm:w-auto"
+              >
+                <span>{hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                id="open-web"
+                href="#open-web"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleDownload("web");
+                }}
+                className="btn-pill-outline w-full sm:w-auto"
+              >
+                {hero.secondaryCta}
+              </a>
             </div>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {REPORT_TYPES.map((item) => {
-                const Icon = item.id === "motor" ? Car : Store;
-                return (
-                  <article
-                    key={item.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-7 sm:p-8 shadow-xs"
-                  >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF5F7] text-[#0F4C5C] border border-[#C6DCE2]">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-5 text-xl font-bold text-[#0F172A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
-                      {item.description}
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[#F8FAFC] border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <p
+              lang={locale}
+              className="mt-7 text-[13px]"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              {hero.caption}
+            </p>
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
+        {/* 3. HUB-AND-SPOKE EVIDENCE DIAGRAM BAND */}
+        <section
+          className="px-6 py-24 sm:py-32 lg:py-[136px] border-y"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
+        >
+          <div className="mx-auto max-w-5xl text-center reveal">
+            <p className="text-eyebrow">VERIFIED DAMAGE REPORT</p>
+            <h2 className="text-section-h2 mt-4">
+              Everything your insurer asks for, captured once.
+            </h2>
+            <p
+              className="mx-auto mt-5 max-w-2xl text-[18px] sm:text-[19px] leading-[1.6]"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              PICK turns the chaotic first minutes after an accident or shop loss
+              into one clean, tamper-evident digital claim file.
+            </p>
+
+            <HubAndSpokeDiagram />
+          </div>
+        </section>
+
+        {/* 4. EDITORIAL MANIFESTO BAND */}
+        <section
+          className="px-6 py-24 sm:py-32 lg:py-[140px]"
+          style={{ backgroundColor: "var(--bg-primary)" }}
+        >
+          <div className="mx-auto max-w-2xl text-left reveal">
+            <h2 className="text-section-h2">
+              Insurance should prove its value the moment something goes wrong.
+            </h2>
+
+            <div
+              className="mt-9 space-y-6 text-[18px] sm:text-[20px] leading-[1.65]"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              <p>
+                Right after a car collision or shop damage in Addis Ababa, nobody
+                knows every form, photo, or police report their insurer will ask
+                for.
+              </p>
+              <p>
+                Paper walk-ins and scattered WhatsApp photos leave files
+                incomplete—triggering weeks of manual chasing while repair bills
+                and business downtime pile up.
+              </p>
+              <p>
+                PICK puts a guided checklist in your pocket. Capture live
+                verified evidence, check completeness before sending, and hand
+                your insurer a clean file on the first try.
+              </p>
+            </div>
+
+            <div
+              className="my-10 h-px w-full"
+              style={{ backgroundColor: "var(--border-hairline)" }}
+              aria-hidden="true"
+            />
+
+            <p
+              className="text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] leading-[1.35]"
+              style={{ color: "var(--ink-primary)" }}
+            >
+              Free for policyholders.
+              <br />
+              Built for Ethiopia.
+            </p>
+          </div>
+        </section>
+
+        {/* 5. WORKFLOW NODE-GRAPH BAND */}
         <section
           id="how-it-works"
-          className="bg-white border-b border-slate-200/80 scroll-mt-16"
+          className="px-6 py-24 sm:py-32 lg:py-[136px] border-y scroll-mt-16"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
         >
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
-                How It Works
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-[#0F172A]">
-                From incident to a ready-to-review claim file in 4 simple steps.
-              </h2>
-            </div>
+          <div className="mx-auto max-w-6xl text-center reveal">
+            <h2 className="text-section-h2">
+              From incident to insurer review in one guided flow.
+            </h2>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step, idx) => {
-                const Icon = STEP_ICONS[idx];
-                const isHighlight = idx === 2;
-                return (
-                  <article
-                    key={step.number}
-                    className={`rounded-2xl border p-6 flex flex-col justify-between ${
-                      isHighlight
-                        ? "border-[#F3D19A] bg-[#FEF6E7]/50"
-                        : "border-slate-200 bg-[#F8FAFC]"
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`text-xs font-bold tabular-nums px-2.5 py-1 rounded-full ${
-                            isHighlight
-                              ? "bg-[#D97706] text-white"
-                              : "bg-white border border-slate-200 text-[#0F4C5C]"
-                          }`}
-                        >
-                          Step {Number(step.number)}
-                        </span>
-                        <Icon
-                          className={`h-5 w-5 ${
-                            isHighlight ? "text-[#D97706]" : "text-[#0F4C5C]"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <h3 className="mt-5 text-base font-bold text-[#0F172A]">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                        {step.description}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <WorkflowNodeGraph />
           </div>
         </section>
 
-        {/* WHY USE PICK */}
+        {/* 6. BORDERLESS 3-COLUMN FEATURE ROW */}
         <section
-          id="why-pick"
-          className="bg-[#F8FAFC] border-b border-slate-200/80 scroll-mt-16"
+          className="px-6 py-24 sm:py-32 lg:py-[136px]"
+          style={{ backgroundColor: "var(--bg-primary)" }}
         >
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
-                Why PICK
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-[#0F172A]">
-                Why use PICK instead of paper or WhatsApp?
-              </h2>
-            </div>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              {WHY_PICK.map((item, idx) => {
-                const Icon = WHY_ICONS[idx];
-                return (
-                  <article
-                    key={item.id}
-                    className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6"
-                  >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                        item.id === "verified"
-                          ? "bg-[#FEF6E7] border-[#F3D19A] text-[#D97706]"
-                          : "bg-[#EEF5F7] border-[#C6DCE2] text-[#0F4C5C]"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-[#0F172A]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ ACCORDION */}
-        <section
-          id="faq"
-          className="bg-white scroll-mt-16"
-        >
-          <div className="mx-auto max-w-3xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C]">
-                FAQ
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0F172A]">
-                Common questions
-              </h2>
-            </div>
-
-            <div className="mt-10 space-y-3">
-              {FAQ_ITEMS.map((item, index) => {
-                const isOpen = openFaq === index;
-                return (
+          <div className="mx-auto max-w-6xl grid gap-12 md:grid-cols-3 md:gap-10 reveal">
+            {FEATURES.map((feat, idx) => {
+              const Icon = FEATURE_ICONS[idx];
+              return (
+                <div key={feat.id} className="text-left">
                   <div
-                    key={item.question}
-                    className="rounded-2xl border border-slate-200 bg-[#F8FAFC] overflow-hidden"
+                    className="flex h-12 w-12 items-center justify-center rounded-full border"
+                    style={{
+                      borderColor: "var(--border-hairline)",
+                      color: "var(--accent)",
+                    }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-[15px] font-semibold text-[#0F172A] cursor-pointer"
-                    >
-                      <span>{item.question}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#0F4C5C] transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="border-t border-slate-200/70 bg-white px-5 py-4 text-sm leading-relaxed text-[#334155]">
-                        {item.answer}
-                      </div>
-                    )}
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
-                );
-              })}
+                  <h3
+                    className="mt-6 text-[21px] sm:text-[22px] font-semibold tracking-[-0.02em]"
+                    style={{ color: "var(--ink-primary)" }}
+                  >
+                    {feat.title}
+                  </h3>
+                  <p
+                    className="mt-3 text-[16px] sm:text-[17px] leading-[1.6]"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    {feat.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 7. NUMBERED ZIG-ZAG USE CASES */}
+        <section
+          className="px-6 py-24 sm:py-32 lg:py-[140px] border-y"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-section-h2 max-w-2xl reveal">
+              From the road to the storefront.
+            </h2>
+
+            <div className="mt-20 space-y-24 sm:space-y-28">
+              {/* 01 */}
+              <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16 reveal">
+                <div>
+                  <span
+                    className="text-[13px] font-semibold tracking-[0.08em] tabular-nums"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    01
+                  </span>
+                  <h3
+                    className="mt-3 text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em]"
+                    style={{ color: "var(--ink-primary)" }}
+                  >
+                    Drivers &amp; Motorists
+                  </h3>
+                  <p
+                    className="mt-4 text-[17px] sm:text-[18px] leading-[1.6]"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    Document vehicle damage, exact city/subcity/woreda, and police
+                    reports right at the scene—no more repeated branch visits.
+                  </p>
+                </div>
+                <MiniPipelineDiagram />
+              </div>
+
+              {/* 02 */}
+              <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16 reveal">
+                <div className="order-2 md:order-1">
+                  <MiniBusinessHubDiagram />
+                </div>
+                <div className="order-1 md:order-2">
+                  <span
+                    className="text-[13px] font-semibold tracking-[0.08em] tabular-nums"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    02
+                  </span>
+                  <h3
+                    className="mt-3 text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em]"
+                    style={{ color: "var(--ink-primary)" }}
+                  >
+                    Shops, Cafés &amp; Small Businesses
+                  </h3>
+                  <p
+                    className="mt-4 text-[17px] sm:text-[18px] leading-[1.6]"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    Protect your working capital. Retail shops, restaurants,
+                    workshops, salons, and warehouses can submit clean property
+                    and equipment loss files fast.
+                  </p>
+                </div>
+              </div>
+
+              {/* 03 */}
+              <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16 reveal">
+                <div>
+                  <span
+                    className="text-[13px] font-semibold tracking-[0.08em] tabular-nums"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    03
+                  </span>
+                  <h3
+                    className="mt-3 text-[24px] sm:text-[28px] font-semibold tracking-[-0.02em]"
+                    style={{ color: "var(--ink-primary)" }}
+                  >
+                    Assisted &amp; Garage-Ready Intake
+                  </h3>
+                  <p
+                    className="mt-4 text-[17px] sm:text-[18px] leading-[1.6]"
+                    style={{ color: "var(--ink-secondary)" }}
+                  >
+                    Prefer help? Submit on your own, or complete a structured
+                    report alongside your branch officer, broker, or repair
+                    garage.
+                  </p>
+                </div>
+                <MiniTreeDiagram />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* BOTTOM DOWNLOAD CTA BANNER */}
+        {/* 8. CENTERED AUDIENCE STATEMENT BAND */}
+        <section
+          className="px-6 py-24 sm:py-32 lg:py-[140px]"
+          style={{ backgroundColor: "var(--bg-primary)" }}
+        >
+          <div className="mx-auto max-w-3xl text-center reveal">
+            <h2 className="text-section-h2">
+              Built for every policyholder who shouldn&apos;t have to chase their
+              own claim.
+            </h2>
+
+            <div
+              className="mt-12 space-y-3.5 text-[18px] sm:text-[20px] leading-[1.6]"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              {AUDIENCE_LINES.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+
+            <div
+              className="mx-auto my-8 h-px w-12"
+              style={{ backgroundColor: "var(--border-hairline)" }}
+              aria-hidden="true"
+            />
+
+            <p
+              className="text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em]"
+              style={{ color: "var(--ink-primary)" }}
+            >
+              Your claim deserves a clean start.
+            </p>
+          </div>
+        </section>
+
+        {/* 9. DARK CLOSING DOWNLOAD CTA BAND (#101114) */}
         <section
           id="download"
-          className="bg-[#0F4C5C] bg-arch-grid-dark text-white scroll-mt-16"
+          className="relative overflow-hidden bg-[#101114] px-6 py-24 sm:py-32 text-white scroll-mt-16"
         >
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8 text-center">
-            <h2 className="mx-auto max-w-2xl text-2xl sm:text-4xl font-bold tracking-[-0.025em] leading-tight">
-              Be ready before an incident happens. Download PICK today—free for
-              policyholders.
+          {/* Subtle faint curved radial arcs */}
+          <svg
+            viewBox="0 0 1200 600"
+            fill="none"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <circle cx="600" cy="300" r="240" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+            <circle cx="600" cy="300" r="380" stroke="rgba(54,92,245,0.16)" strokeWidth="1" />
+            <circle cx="600" cy="300" r="520" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          </svg>
+
+          <div className="relative mx-auto max-w-3xl text-center">
+            <h2 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.03em] leading-[1.12] text-white">
+              Be ready before an incident happens.
             </h2>
-            <p className="mt-4 text-sm text-teal-100/90">
-              100% Free (ETB 0) · Works offline · Amharic &amp; English
+            <p className="mx-auto mt-5 max-w-xl text-[18px] leading-[1.6] text-[#9ca3af]">
+              Download PICK free today. Report damage cleanly whenever you need
+              it.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
                 type="button"
-                onClick={() => handleDownloadClick("android")}
-                className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-[#0F4C5C] transition-colors hover:bg-slate-100 cursor-pointer"
+                onClick={() => handleDownload("android")}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-[#111111] transition-transform hover:-translate-y-0.5 hover:bg-neutral-100 cursor-pointer"
               >
-                <Smartphone className="h-5 w-5" aria-hidden="true" />
-                Download for Android
+                <span>Download for Android</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => handleDownloadClick("web")}
-                className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-white/35 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/15 cursor-pointer"
+                onClick={() => handleDownload("web")}
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-white/20 bg-transparent px-8 py-3.5 text-[15px] font-medium text-white transition-colors hover:border-white/50 cursor-pointer"
               >
-                <Globe className="h-5 w-5" aria-hidden="true" />
                 Open Web App
               </button>
+            </div>
+
+            <p className="mt-6 text-[13px] text-[#9ca3af]">
+              ETB 0 forever for policyholders · Android &amp; Web
+            </p>
+
+            <div className="mt-16 pt-10 border-t border-white/10">
+              <p className="text-[16px] font-bold tracking-[0.08em] uppercase text-white">
+                PICK
+              </p>
+              <p className="mt-2 text-[14px] text-[#9ca3af]">
+                Damage reported, ready on day one.
+              </p>
             </div>
           </div>
         </section>
       </main>
 
-      {/* MINIMAL FOOTER */}
-      <footer className="bg-[#092C36] text-slate-300 border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <div className="max-w-md">
-              <PickMark inverted />
-              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-400">
-                Free digital damage-reporting app for Ethiopian policyholders. PICK is a
-                software tool, not a licensed insurer.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setInsurerModal(true)}
-              className="self-start md:self-center text-xs text-slate-400 hover:text-white underline underline-offset-4 transition-colors cursor-pointer text-left"
+      {/* 10. MINIMALIST FOOTER */}
+      <footer
+        className="border-t py-14 px-6 sm:px-8"
+        style={{
+          backgroundColor: "var(--bg-primary)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        <div className="mx-auto max-w-6xl flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-md">
+            <p
+              className="text-[15px] font-bold tracking-[0.06em] uppercase"
+              style={{ color: "var(--ink-primary)" }}
             >
-              Are you an NBE-licensed insurer? Learn about parallel pilot onboarding
-            </button>
+              PICK
+            </p>
+            <p
+              className="mt-2 text-[13px] leading-relaxed"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              Free digital damage-reporting app for Ethiopian policyholders. PICK
+              is a software tool, not a licensed insurance company.
+            </p>
           </div>
-          <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-            <p>ETB 0 for policyholders · Licensed insurers review and pay all claims.</p>
-            <p>© {new Date().getFullYear()} PICK</p>
+
+          <div className="flex flex-col sm:items-end gap-3 text-[13px]" style={{ color: "var(--ink-secondary)" }}>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="#how-it-works" className="hover:underline underline-offset-4">
+                How It Works
+              </a>
+              <a href="#download" className="hover:underline underline-offset-4">
+                Download
+              </a>
+              <button
+                type="button"
+                onClick={() => setInfoModal("privacy")}
+                className="hover:underline underline-offset-4 cursor-pointer"
+              >
+                Privacy
+              </button>
+              <button
+                type="button"
+                onClick={() => setInsurerModal(true)}
+                className="hover:underline underline-offset-4 cursor-pointer"
+              >
+                For Insurers
+              </button>
+            </div>
+            <p className="text-[12px]" style={{ color: "var(--ink-muted)" }}>
+              © 2027 PICK. All rights reserved.
+            </p>
           </div>
         </div>
       </footer>
 
-      <DownloadModal
-        channel={downloadModal}
-        onClose={() => setDownloadModal(null)}
-      />
-      <InsurerPilotModal
-        open={insurerModal}
-        onClose={() => setInsurerModal(false)}
-      />
+      <InfoModal mode={infoModal} onClose={() => setInfoModal(null)} />
+      <InsurerPilotModal open={insurerModal} onClose={() => setInsurerModal(false)} />
     </div>
   );
 }

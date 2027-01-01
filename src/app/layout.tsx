@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-geist",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pick-picker-three.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "PICK — Free Damage Reporting App for Ethiopian Policyholders",
+  title: "PICK — Damage reported, ready on day one.",
   description:
-    "Send a complete, verified damage report to your insurance company in minutes. Free (ETB 0) for drivers and small businesses in Ethiopia. Works offline in Amharic and English.",
+    "Skip paper forms, branch queues, and endless follow-up calls. Capture verified photos, exact location, and documents in minutes—free for every policyholder in Ethiopia (ETB 0).",
   keywords: [
     "PICK app Ethiopia",
-    "damage reporting app Ethiopia",
-    "car accident report Ethiopia",
-    "insurance claim app Addis Ababa",
-    "MSME shop damage report",
-    "free claims reporting app",
+    "damage reporting app",
+    "insurance claim report Addis Ababa",
+    "motor accident report Ethiopia",
+    "small business damage report",
+    "free reporting app ETB 0",
   ],
   openGraph: {
-    title: "PICK — Free Damage Reporting App for Ethiopia",
+    title: "PICK — Damage reported, ready on day one.",
     description:
-      "Had an accident or shop damage? Capture verified photos, location, and documents—so your claim arrives ready for review on day one.",
+      "Free digital damage-reporting app for policyholders in Ethiopia (ETB 0). Works offline in Amharic and English.",
     url: siteUrl,
     siteName: "PICK",
     type: "website",
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "PICK — Free Damage Reporting App for Ethiopia",
+        alt: "PICK — Damage reported, ready on day one.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PICK — Free Damage Reporting App for Ethiopia",
+    title: "PICK — Damage reported, ready on day one.",
     description:
-      "Send a complete, verified damage report to your insurer in minutes. Free for policyholders (ETB 0).",
+      "Capture verified photos, location, and documents in minutes—free for every policyholder in Ethiopia.",
     images: ["/og-image.svg"],
   },
   icons: {
@@ -58,14 +58,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F4C5C",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -78,8 +78,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('pick-theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-[#334155]">
+      <body className="min-h-screen flex flex-col">
         {children}
       </body>
     </html>
