@@ -112,11 +112,9 @@ export function PickLandingPage() {
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <a
                 id="download-android"
-                href="#download-android"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleDownload("android");
-                }}
+                href={DOWNLOAD_LINKS.androidUrl}
+                download="PICK.apk"
+                rel="noopener noreferrer"
                 className="btn-pill-primary w-full sm:w-auto"
               >
                 <span>{hero.primaryCta}</span>
@@ -124,10 +122,12 @@ export function PickLandingPage() {
               </a>
               <a
                 id="open-web"
-                href="#open-web"
+                href={DOWNLOAD_LINKS.webAppUrl || "#open-web"}
                 onClick={(e) => {
-                  e.preventDefault();
-                  handleDownload("web");
+                  if (!DOWNLOAD_LINKS.webAppUrl) {
+                    e.preventDefault();
+                    handleDownload("web");
+                  }
                 }}
                 className="btn-pill-outline w-full sm:w-auto"
               >
@@ -435,14 +435,15 @@ export function PickLandingPage() {
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => handleDownload("android")}
+              <a
+                href={DOWNLOAD_LINKS.androidUrl}
+                download="PICK.apk"
+                rel="noopener noreferrer"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-[#111111] transition-transform hover:-translate-y-0.5 hover:bg-neutral-100 cursor-pointer"
               >
                 <span>Download for Android</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => handleDownload("web")}

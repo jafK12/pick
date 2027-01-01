@@ -1,8 +1,8 @@
 export type Locale = "en" | "am";
 
-/** Wire real Play Store / APK / Web App URLs here when publicly launched */
+/** Live download URLs */
 export const DOWNLOAD_LINKS = {
-  androidUrl: "",
+  androidUrl: "https://github.com/jafK12/pick/releases/download/pick/base.apk",
   webAppUrl: "",
 } as const;
 
