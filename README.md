@@ -1,8 +1,10 @@
-# PICK — Free Damage Reporting App for Ethiopia
+# PICK — Digital Claims Platform for Ethiopia
 
-Consumer-first landing page for **PICK**, a free mobile and web app (ETB 0) that helps policyholders in Ethiopia (drivers and small business owners) send a complete, verified damage report to their insurance company in minutes.
+Minimalist landing page for **PICK**, Ethiopia's end-to-end digital claims platform connecting policyholders, insurance companies, and insurer-approved repair partners in one verified flow.
 
-> **Regulatory Notice:** PICK is a free digital damage-reporting software tool—not a licensed insurance company. Your licensed insurer reviews, approves, and pays your claim.
+Available in **English · አማርኛ · Afaan Oromoo · ትግርኛ · Af-Soomaali**.
+
+> **Platform Boundary:** PICK is a digital claims platform—not a licensed insurance company. Licensed insurers retain sole authority over review, approval, and settlement.
 
 ## Tech Stack
 
@@ -25,6 +27,6 @@ npm run lint
 npm run build
 ```
 
-## Wiring Live Download Links
+## Download Link
 
-Set `androidUrl` (Play Store or direct APK URL) and `webAppUrl` in `src/lib/content.ts`.
+Configured in `src/lib/content.ts` under `DOWNLOAD_LINKS.androidUrl`.

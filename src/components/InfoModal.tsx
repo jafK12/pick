@@ -4,13 +4,22 @@ import { useEffect } from "react";
 import { ShieldCheck, X } from "lucide-react";
 
 interface InfoModalProps {
-  mode: "privacy" | null;
+  title: string;
+  body: string;
+  closeLabel: string;
+  open: boolean;
   onClose: () => void;
 }
 
-export function InfoModal({ mode, onClose }: InfoModalProps) {
+export function InfoModal({
+  title,
+  body,
+  closeLabel,
+  open,
+  onClose,
+}: InfoModalProps) {
   useEffect(() => {
-    if (!mode) return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -20,9 +29,9 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [mode, onClose]);
+  }, [open, onClose]);
 
-  if (!mode) return null;
+  if (!open) return null;
 
   return (
     <div
@@ -46,12 +55,12 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <h2 id="info-modal-title" className="text-[15px] font-semibold">
-            Privacy &amp; Data Boundary
+            {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={closeLabel}
             className="rounded-full p-1.5 cursor-pointer"
             style={{ color: "var(--ink-secondary)" }}
           >
@@ -71,10 +80,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
           </div>
 
           <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-            PICK collects only the damage photos, location, and documents you choose
-            to include in your report. PICK is a free reporting software tool (ETB 0),
-            not a licensed insurance company—your licensed insurer retains sole
-            authority to review and pay claims.
+            {body}
           </p>
 
           <button
@@ -82,7 +88,7 @@ export function InfoModal({ mode, onClose }: InfoModalProps) {
             onClick={onClose}
             className="btn-pill-primary w-full py-2.5 text-sm"
           >
-            Close
+            {closeLabel}
           </button>
         </div>
       </div>

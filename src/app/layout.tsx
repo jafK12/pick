@@ -12,21 +12,21 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://pick-picker-three.v
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "PICK — Damage reported, ready on day one.",
+  title: "PICK — One verified flow from incident to approved repair.",
   description:
-    "Skip paper forms, branch queues, and endless follow-up calls. Capture verified photos, exact location, and documents in minutes—free for every policyholder in Ethiopia (ETB 0).",
+    "Ethiopia's end-to-end digital claims platform connecting policyholders, insurance companies, and approved repair partners in 5 Ethiopian languages.",
   keywords: [
     "PICK app Ethiopia",
-    "damage reporting app",
-    "insurance claim report Addis Ababa",
-    "motor accident report Ethiopia",
-    "small business damage report",
-    "free reporting app ETB 0",
+    "digital claims platform Ethiopia",
+    "auto claims Addis Ababa",
+    "insurer approved garage network",
+    "verified claim record",
+    "Amharic Afaan Oromoo Tigrigna Af-Soomaali",
   ],
   openGraph: {
-    title: "PICK — Damage reported, ready on day one.",
+    title: "PICK — One verified flow from incident to approved repair.",
     description:
-      "Free digital damage-reporting app for policyholders in Ethiopia (ETB 0). Works offline in Amharic and English.",
+      "Connecting policyholders, Ethiopian insurers, and approved repair partners on one tamper-evident claim record.",
     url: siteUrl,
     siteName: "PICK",
     type: "website",
@@ -35,15 +35,15 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "PICK — Damage reported, ready on day one.",
+        alt: "PICK — One verified flow from incident to approved repair.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PICK — Damage reported, ready on day one.",
+    title: "PICK — One verified flow from incident to approved repair.",
     description:
-      "Capture verified photos, location, and documents in minutes—free for every policyholder in Ethiopia.",
+      "End-to-end digital claims platform for Ethiopia. Available in 5 languages.",
     images: ["/og-image.svg"],
   },
   icons: {
